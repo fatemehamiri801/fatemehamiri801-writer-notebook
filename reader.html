@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+<script>if(localStorage.getItem('nb-dark-mode')==='1'){document.documentElement.classList.add('nb-dark');}</script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="canonical" href="https://fatemehamiri801.github.io/writer-notebook/reader.html">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دفترچه من">
+<meta name="theme-color" content="#4c1d95"> 
+
+<meta name="description" content="دفترچه کتاب‌خوان؛ جایی برای ثبت حس و تجربه‌ی هر کتابی که می‌خوانی، بدون نیاز به ثبت‌نام.">
+<meta property="og:title" content="دفترچه کتاب‌خوان">
+<meta property="og:description" content="ثبت و تحلیل کتاب‌های مطالعه‌شده، رایگان و بدون ثبت‌نام.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fatemehamiri801.github.io/writer-notebook/reader.html">
+<meta property="og:image" content="https://fatemehamiri801.github.io/writer-notebook/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="دفترچه من"><meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<link rel="manifest" href="./manifest.json">
+    <title>دفترچه کتاب‌خوان</title>
+<style>
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100%;
+    overflow-x: clip;
+}
+
+body {
+    background-color: #e0f2fe;
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1e1b4b;
+    line-height: 1.7;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background-color: #312e81;
+    color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+}
+
+.header-topline {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* دکمه‌ی منوی کشویی هدر؛ فقط توی موبایل نشون داده می‌شه */
+.mobile-menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.header-btns {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-pdf {
+    background-color: #10b981;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.btn-pdf:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   NAV (UNIFIED SCROLL SYSTEM)
+========================= */
+.nav-wrapper {
+    position: relative;
+}
+
+nav {
+    background-color: #fff;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* نشونه‌ی بصری برای اینکه کاربر بفهمه تب‌های بیشتری با اسکرول افقی هست */
+.nav-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 34px;
+    background: linear-gradient(to left, rgba(255,255,255,0), #ffffff 85%);
+    pointer-events: none;
+    display: none;
+}
+
+.nav-wrapper::before {
+    content: "◀";
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: #9ca3af;
+    pointer-events: none;
+    display: none;
+    animation: nb-scroll-hint 1.6s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes nb-scroll-hint {
+    0%, 100% { transform: translateY(-50%) translateX(0); opacity: .45; }
+    50% { transform: translateY(-50%) translateX(-4px); opacity: 1; }
+}
+
+.nav-link {
+    flex: 0 0 auto;
+    background: none;
+    border: 2px solid transparent;
+    color: #4b5563;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    color: #4f46e5;
+    background-color: #f3f4f6;
+}
+
+.nav-link.active {
+    background-color: #e0e7ff;
+    color: #4f46e5;
+    border-color: #4f46e5;
+}
+
+/* =========================
+   MAIN LAYOUT (IMPORTANT FIX)
+========================= */
+.main-wrapper {
+    width: 100%;
+    max-width: 950px;
+    margin: 24px auto;
+    padding: 0 16px; /* 🔥 این کل راز یکسان بودن حاشیه‌هاست */
+}
+
+/* =========================
+   TAB SYSTEM
+========================= */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: nb-tab-in 180ms ease;
+}
+
+@keyframes nb-tab-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-content.active { animation: none; }
+}
+
+/* =========================
+   CARD (UNIFIED SPACING)
+========================= */
+.layer-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    border-right: 6px solid var(--gold);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.layer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.1);
+}
+
+.layer-card h3 {
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+/* =========================
+   FORMS (CONSISTENT SYSTEM)
+========================= */
+.field-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1e1b4b;
+}
+
+.sub-label {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+    resize: vertical;
+    transition: 0.2s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* =========================
+   TOOLBAR BUTTONS (پروژه)
+========================= */
+.btn-toolbar {
+    background: var(--indigo-light);
+    color: var(--indigo-dark);
+    border: 1px solid var(--indigo-border);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    font-family: inherit;
+}
+
+.btn-toolbar-danger {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    font-family: inherit;
+}
+
+/* =========================
+   MOBILE FIX (CRITICAL)
+========================= */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px;
+        padding-top: 68px; /* فاصله برای اینکه دکمه‌ی شناور دارک‌مود روی عنوان نیفته */
+    }
+
+    .header-topline {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .header-topline .btn-back { order: 1; }
+
+    /* عمداً کنار دکمه‌ی بازگشت نگه داشته می‌شه، نه در گوشه‌ی مخالف؛
+       چون دکمه‌ی شناور دارک‌مود دقیقاً همون گوشه (چپ-بالا) رو اشغال می‌کنه
+       و اگه اینجا هم بره اونجا، رو هم می‌افتن و لمس‌شون قاطی می‌شه */
+    .mobile-menu-toggle {
+        display: inline-flex;
+        order: 2;
+    }
+
+    h1.page-title {
+        order: 3;
+        flex-basis: 100%;
+        font-size: 1.4rem !important;
+        margin-top: 10px !important;
+    }
+
+    .header-btns {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 14px;
+        gap: 10px;
+    }
+
+    .header-btns.open {
+        display: flex;
+    }
+
+    .nav-wrapper::after,
+    .nav-wrapper::before {
+        display: block;
+    }
+
+    .main-wrapper {
+        padding: 0 12px;
+        margin: 16px auto;
+    }
+
+    .layer-card {
+        padding: 16px;
+    }
+
+    body {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   PRINT SYSTEM
+========================= */
+
+@media print {
+
+    header,
+    nav,
+    footer,
+    .mascot-box,
+    button,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: #000 !important;
+    }
+
+}
+
+.print-footer {
+
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+
+}
+</style>
+<style>
+/* ======================================================
+   استایل‌های مشترک بین همه‌ی صفحات سایت «دفترچه من»
+   (قبلاً این قوانین توی هر ۵ فایل جدا کپی شده بودن)
+   ====================================================== */
+
+/* فونت فارسی Vazirmatn (رایگان، متن‌باز، بدون نیاز به سرور یا هزینه) */
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Regular.woff2') format('woff2'), url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Medium.woff2') format('woff2'), url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Bold.woff2') format('woff2'), url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Black.woff2') format('woff2'), url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ======================================================
+   متغیرهای مشترک رنگ و فاصله‌گذاری
+   یه منبع واحد برای رنگ‌ها و فاصله‌ها که هر صفحه ازش استفاده
+   می‌کنه؛ به‌جای اینکه هر صفحه رنگ بنفش/نیلی خودش رو جدا تعریف کنه.
+   ====================================================== */
+:root {
+    --purple-primary: #7c3aed;
+    --purple-dark: #5b21b6;
+    --purple-darker: #4c1d95;
+    --purple-light: #ede9fe;
+    --purple-border: #c4b5fd;
+
+    --indigo-primary: #4f46e5;
+    --indigo-dark: #312e81;
+    --indigo-light: #e0e7ff;
+    --indigo-border: #a5b4fc;
+
+    --space-xs: 6px;
+    --space-sm: 10px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* حالت روز (پیش‌فرض) */
+    --bg: #f5f3ff;
+    --text: #1e1b4b;
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --toolbar-bg: #ede9fe;
+    --muted-text: #6b7280;
+}
+
+/* ======================================================
+   حالت شب/روز واقعی
+   قبلاً با filter: invert روی کل صفحه پیاده شده بود که باعث می‌شد
+   ایموجی‌ها و آیکون‌ها رنگ‌های ناهماهنگ بگیرن. حالا با متغیرهای
+   CSS که فقط پس‌زمینه، متن و کارت‌ها رو عوض می‌کنن.
+   ====================================================== */
+html.nb-dark {
+    --bg: #16132b;
+    --text: #ede9fe;
+    --card-bg: #221d3d;
+    --card-border: #382f5e;
+    --input-bg: #241f42;
+    --input-border: #4c4472;
+    --toolbar-bg: #241f42;
+    --muted-text: #a5a0c2;
+}
+
+html.nb-dark body {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+.mascot-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 22px 20px;
+    margin: 20px auto;
+    width: calc(100% - 40px);
+    max-width: 1000px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 55%, #c7d2fe 100%);
+    border: 1px solid #c7d2fe;
+    border-right: 5px solid #4f46e5;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.15);
+}
+.mascot-emoji {
+    font-size: 42px;
+    filter: drop-shadow(0 2px 4px rgba(49, 46, 129, 0.2));
+}
+.mascot-text {
+    font-size: 1.1rem;
+    color: #312e81;
+    margin: 0;
+    font-weight: bold;
+}
+
+html.nb-dark .layer-card,
+html.nb-dark .box,
+html.nb-dark nav {
+    background-color: var(--card-bg) !important;
+    color: var(--text) !important;
+    border-color: var(--card-border) !important;
+}
+
+html.nb-dark .mascot-box {
+    background: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+}
+html.nb-dark .mascot-text {
+    color: var(--text) !important;
+}
+
+html.nb-dark .project-toolbar {
+    background: var(--toolbar-bg) !important;
+    border-color: var(--card-border) !important;
+}
+
+html.nb-dark label,
+html.nb-dark .sub-label,
+html.nb-dark h1, html.nb-dark h2, html.nb-dark h3, html.nb-dark p {
+    color: var(--text);
+}
+
+html.nb-dark textarea,
+html.nb-dark input,
+html.nb-dark select {
+    background: var(--input-bg) !important;
+    color: var(--text) !important;
+    border-color: var(--input-border) !important;
+}
+
+html.nb-dark .btn-toolbar {
+    background: var(--toolbar-bg) !important;
+    color: #d8b4fe !important;
+    border-color: var(--input-border) !important;
+}
+
+html.nb-dark footer,
+html.nb-dark footer div {
+    background-color: var(--card-bg) !important;
+    color: var(--text) !important;
+}
+
+#dark-mode-toggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #312e81;
+    color: #fbbf24;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    transition: transform .15s ease;
+}
+
+#dark-mode-toggle:hover {
+    transform: scale(1.06);
+}
+
+/* توی موبایل کوچیک‌تر می‌شه تا احتمال تداخلش با عنوان صفحه کمتر بشه */
+@media (max-width: 600px) {
+    #dark-mode-toggle {
+        width: 38px;
+        height: 38px;
+        top: 10px;
+        left: 10px;
+        font-size: 17px;
+    }
+}
+
+/* هایلایت نتیجه‌ی جستجو (دفترچه نویسندگی و کتاب‌خوان) */
+.search-highlight {
+    outline: 3px solid #f59e0b !important;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, .3) !important;
+}
+
+/* ======================================================
+   فوکوس با کیبورد / صفحه‌خوان
+   :hover به‌تنهایی برای کسی که با کیبورد یا صفحه‌خوان کار می‌کنه
+   کافی نیست؛ این outline فقط وقتی با کیبورد فوکوس می‌گیره نشون
+   داده می‌شه (نه با کلیک ماوس)، طبق رفتار استاندارد :focus-visible.
+   ====================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ======================================================
+   مودال سفارشی (جایگزین prompt/confirm بومی مرورگر)
+   توی PWA نصب‌شده روی موبایل (به‌خصوص iOS، حالت standalone)
+   دیالوگ‌های window.prompt/confirm خیلی وقت‌ها اصلاً نمایش داده
+   نمی‌شن یا کار نمی‌کنن. این مودال با HTML/CSS خودمون جایگزینشون
+   می‌شه و همه‌جا (دسکتاپ، موبایل، PWA نصب‌شده) یکسان کار می‌کنه.
+   ====================================================== */
+.nb-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 10, 30, .55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 20px;
+    animation: nb-modal-fade 150ms ease;
+}
+
+@keyframes nb-modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.nb-modal-box {
+    background: var(--card-bg);
+    color: var(--text);
+    width: 100%;
+    max-width: 360px;
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    animation: nb-modal-in 150ms ease;
+}
+
+@keyframes nb-modal-in {
+    from { opacity: 0; transform: translateY(10px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nb-modal-message {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    white-space: pre-line;
+}
+
+.nb-modal-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.nb-modal-input:focus {
+    outline: none;
+    border-color: var(--indigo-primary);
+}
+
+.nb-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.nb-modal-btn {
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.nb-modal-btn-cancel {
+    background: var(--toolbar-bg);
+    color: var(--muted-text);
+}
+
+.nb-modal-btn-ok {
+    background: var(--purple-primary);
+    color: #fff;
+}
+
+.nb-modal-btn-danger {
+    background: #ef4444;
+    color: #fff;
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet"></noscript><link rel="preload" as="script" href="extras.reader.js?v=38">
+<style id="nb-notebook-theme">
+@media screen{
+:root{--tex:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjgnIG51bU9jdGF2ZXM9JzInIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9JzAgMCAwIDAgLjQ1IDAgMCAwIDAgLjM4IDAgMCAwIDAgLjI1IDAgMCAwIC4wOSAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");--hand:'Aref Ruqaa','Vazirmatn',serif;--ink:#2a1560;--gold:#c99a3e;--pp:#fbf6e9;--cd:#fffdf7;--straw:#f1e2bd;--acc:#4a7bb5;--accd:#2f5d96;--t1:#e1ecf9;--t2:#d2e3f5;--t3:#edf4fc;--ml:rgba(74,123,181,.42)}
+html.nb-dark{--bg:#1c130d;--text:#2a1560;--card-bg:#f3e8cc;--card-border:#d8c9a0;--input-bg:#fffaf0;--input-border:#cdbb8c;--toolbar-bg:#efe2c2;--muted-text:#6b5a8a;--pp:#eadbb9;--cd:#f3e8cc;--straw:#e0cc9c}
+html.nb-dark body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 30%,#2a1d15,#120c09 75%)!important}
+html.nb-dark::after{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse 65% 60% at 80% 6%,rgba(255,184,92,.22),transparent 70%)}
+html body>header{background:repeating-linear-gradient(transparent 0 31px,rgba(90,70,160,.16) 31px 32px),linear-gradient(to left,transparent 46px,var(--ml) 46px 47px,transparent 47px),var(--tex),var(--pp)!important;border-bottom:3px solid #d8c9a0!important;box-shadow:0 6px 16px rgba(60,40,10,.18)!important}
+html body>header .page-title{font-family:var(--hand)!important;font-weight:700!important;color:var(--ink)!important;background:none;-webkit-text-fill-color:var(--ink);text-shadow:none!important;filter:none}
+html body>header .mobile-menu-toggle{color:var(--ink);background:rgba(124,58,237,.1);border-color:rgba(42,21,96,.4)}
+html body>header .btn-back{background:var(--accd)!important;color:#fff!important;border:0!important}
+html body>header .header-btns button{background:var(--ink)!important;color:#f3dc93!important;border:1.5px dashed #e3c26d!important}
+html body>header .header-btns a{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important}
+html body .project-toolbar{background:#f6efdc!important;border-bottom:2px dashed #d8c9a0!important}
+html.nb-dark body .project-toolbar{background:#efe2c2!important}
+html body .btn-toolbar.btn-toolbar{background:#fffaf0!important;color:var(--accd)!important;border:1.5px solid var(--acc)!important}
+html body .nav-wrapper nav{background:transparent!important;border:0!important;border-bottom:2px solid #d8c9a0!important;padding-top:12px!important;gap:6px!important}
+html body .nav-wrapper{background:transparent!important}
+html body nav .nav-link{border-radius:12px 12px 0 0!important;border:1.5px solid #d8c9a0!important;border-bottom:0!important;box-shadow:none!important;color:var(--ink)!important;transition:transform .2s}
+html body nav .nav-link:nth-child(3n+1){background:var(--t1)!important}
+html body nav .nav-link:nth-child(3n+2){background:var(--t2)!important}
+html body nav .nav-link:nth-child(3n){background:var(--t3)!important}
+html body nav .nav-link:hover{transform:translateY(-3px)}
+html body nav .nav-link.active{background:var(--pp)!important;border-top:3px solid var(--acc)!important;font-weight:700;transform:translateY(-3px)}
+html.nb-dark body nav .nav-link:not(.active){filter:brightness(.93)}
+html body .mascot-box.mascot-box{background:var(--straw)!important;border:0!important;border-radius:3px!important;box-shadow:0 6px 12px rgba(80,60,0,.22)!important;position:relative}
+html body .mascot-box.mascot-box .mascot-text{color:#4a3a1a!important}
+.mascot-box::before,.mascot-box::after{content:'';position:absolute;top:-4px;width:64px;height:20px;background:rgba(227,194,109,.55);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.mascot-box::before{right:-20px;transform:rotate(38deg)}
+.mascot-box::after{left:-20px;transform:rotate(-38deg)}
+html body .main-wrapper{background:repeating-linear-gradient(transparent 0 35px,rgba(90,70,160,.10) 35px 36px),linear-gradient(to left,transparent 46px,var(--ml) 46px 47px,transparent 47px),var(--pp)!important}
+.section-title,.layer-card h3{font-family:var(--hand)}
+html body .layer-card{position:relative;background:var(--cd)!important;border:1px solid #e3d8bd!important;border-radius:6px!important;box-shadow:2px 3px 0 #e9dfc6,0 8px 18px rgba(60,40,10,.12)!important}
+.layer-card::before{content:'';position:absolute;top:-12px;right:26px;width:14px;height:34px;border:2px solid var(--acc);border-radius:8px;pointer-events:none}
+html body #dark-mode-toggle{background:var(--ink)!important;border:1.5px dashed #e3c26d!important;color:#e3c26d}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2.5px solid var(--gold)!important;outline-offset:2px}
+.tab-content.active{transform-origin:right center;animation:nbTurn .35s ease-out}
+@keyframes nbTurn{from{opacity:0;transform:perspective(900px) rotateY(8deg) translateX(-12px)}to{opacity:1;transform:none}}
+.nb-ink{position:fixed;width:14px;height:14px;border-radius:50% 50% 50% 8%;background:var(--accd);pointer-events:none;z-index:60;animation:nbInk .9s ease-out forwards}
+@keyframes nbInk{0%{transform:scale(.2);opacity:.9}40%{transform:scale(1.6);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@media(max-width:600px){html body .main-wrapper{background:repeating-linear-gradient(transparent 0 35px,rgba(90,70,160,.10) 35px 36px),var(--pp)!important}}
+@media(prefers-reduced-motion:reduce){.tab-content.active,.nb-ink{animation:none!important}nav .nav-link{transition:none}}
+}
+</style>
+<style id="nb-pastel-tabs">
+@media screen{
+:root{--ink:#3a2a3f}
+html{--tint:#f6c3d0;--acc:#e58fa8;--accd:#a8456a;--ml:rgba(229,143,168,.55)}
+html:not(.nb-dark){--pt:#fff4f7}
+html[data-tab="0"]{--tint:#f6c3d0;--acc:#e58fa8;--accd:#a8456a;--ml:rgba(229,143,168,.55)}
+html:not(.nb-dark)[data-tab="0"]{--pt:#fff4f7}
+html[data-tab="1"]{--tint:#f9cdb5;--acc:#ee9a74;--accd:#a5532b;--ml:rgba(238,154,116,.6)}
+html:not(.nb-dark)[data-tab="1"]{--pt:#fff4ec}
+html[data-tab="2"]{--tint:#f9e3a3;--acc:#e3b93f;--accd:#8a6a10;--ml:rgba(227,185,63,.6)}
+html:not(.nb-dark)[data-tab="2"]{--pt:#fffae6}
+html[data-tab="3"]{--tint:#d6e8b8;--acc:#9bc25c;--accd:#567a1f;--ml:rgba(155,194,92,.6)}
+html:not(.nb-dark)[data-tab="3"]{--pt:#f7fbee}
+html[data-tab="4"]{--tint:#bfe3d0;--acc:#6fbf9b;--accd:#2f7a5a;--ml:rgba(111,191,155,.6)}
+html:not(.nb-dark)[data-tab="4"]{--pt:#f2faf6}
+html[data-tab="5"]{--tint:#c3dbf3;--acc:#6fa6da;--accd:#2f6aa3;--ml:rgba(111,166,218,.6)}
+html:not(.nb-dark)[data-tab="5"]{--pt:#f0f6fd}
+html[data-tab="6"]{--tint:#d5c8f0;--acc:#9d85d6;--accd:#5e45a3;--ml:rgba(157,133,214,.6)}
+html:not(.nb-dark)[data-tab="6"]{--pt:#f7f3fd}
+html[data-tab="7"]{--tint:#ecc6e4;--acc:#cf8fc2;--accd:#8e4a82;--ml:rgba(207,143,194,.6)}
+html:not(.nb-dark)[data-tab="7"]{--pt:#fdf3fb}
+html[data-tab="9"]{--tint:#f3d9a6;--acc:#e0a24a;--accd:#8a5a10;--ml:rgba(224,162,74,.6)}
+html:not(.nb-dark)[data-tab="9"]{--pt:#fff5e2}
+html.nb-dark[data-tab="9"]{--accd:#f0c070}
+html body nav .nav-link:nth-child(1){background:#f6c3d0!important}
+html body nav .nav-link:nth-child(2){background:#f9cdb5!important}
+html body nav .nav-link:nth-child(3){background:#f9e3a3!important}
+html body nav .nav-link:nth-child(4){background:#d6e8b8!important}
+html body nav .nav-link:nth-child(5){background:#bfe3d0!important}
+html body nav .nav-link:nth-child(6){background:#c3dbf3!important}
+html body nav .nav-link:nth-child(7){background:#d5c8f0!important}
+html body nav .nav-link:nth-child(8){background:#ecc6e4!important}
+html body nav .nav-link:nth-child(9){background:#fdd9c4!important}
+html body nav .nav-link:nth-child(10){background:#e9efb4!important}
+html body nav .nav-link:nth-child(11){background:#f7d0dc!important}
+html body nav .nav-link:nth-child(12){background:#c4e8ea!important}
+html body nav .nav-link.active{background:var(--pt,var(--pp))!important;border-top:5px solid var(--acc)!important;font-weight:700;transform:translateY(-3px)}
+html body nav .nav-link{color:#3a2a3f!important;font-weight:700}
+html body .main-wrapper{background-color:var(--pt,var(--pp));background-image:radial-gradient(var(--acc) 1.3px,transparent 1.5px);background-size:24px 24px!important;background-position:0 0}
+html body>header .header-btns button{background:#3a2a3f!important}
+.mascot-box::before,.mascot-box::after{background:var(--acc)!important;opacity:.8;box-shadow:none!important}
+.mascot-box .mascot-emoji{display:inline-flex;width:136px;height:auto}.mascot-box .mascot-emoji svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 3px rgba(58,42,63,.25))}
+@media(max-width:600px){html body .mascot-box.mascot-box{margin:20px;width:auto;padding:16px 14px;gap:12px}.mascot-box .mascot-emoji{width:92px;flex:0 0 auto}.mascot-box .mascot-text{font-size:1rem;line-height:1.9}}
+.layer-card::before{top:-12px!important;right:50%!important;margin-right:-46px;width:92px!important;height:26px!important;border:0!important;border-radius:0!important;background:var(--ca) repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 6px,transparent 6px 12px)!important;opacity:.88;transform:rotate(-2deg);clip-path:polygon(0 0,4% 20%,0 40%,4% 60%,0 80%,0 100%,100% 100%,96% 80%,100% 60%,96% 40%,100% 20%,100% 0)}
+.layer-card::after{content:"";position:absolute;top:-10px;right:30px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 33% 28%,rgba(255,255,255,.85) 0 11%,transparent 12%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.25) 0 55%,transparent 56%),var(--ca);box-shadow:inset -4px -5px 0 rgba(0,0,0,.16),3px 6px 5px rgba(0,0,0,.28);pointer-events:none;z-index:2}
+html body .layer-card{border-top:5px solid var(--ca)!important}
+.layer-card{--ca:var(--acc,#e58fa8)}
+html:not(.nb-dark) body{background-color:#f7eedf!important;background-image:radial-gradient(rgba(150,120,90,.16) 1.3px,transparent 1.4px)!important;background-size:22px 22px}
+html body .layer-card{transform:rotate(-.3deg);box-shadow:3px 5px 0 rgba(150,120,90,.25),0 10px 22px rgba(60,40,10,.16)!important}
+html body .layer-card:nth-of-type(even){transform:rotate(.3deg)}
+@media(max-width:600px){html body .layer-card{transform:none!important}}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ function sync(){var l=document.querySelectorAll('nav .nav-link'),i=0;for(var k=0;k<l.length;k++){if(l[k].classList.contains('active')){i=k;break}}document.documentElement.setAttribute('data-tab',i)}
+ var o=window.openTab;
+ if(typeof o==='function'){window.openTab=function(){var r=o.apply(this,arguments);sync();return r}}
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('nav .nav-link'))setTimeout(sync,0)});
+ sync();
+});
+</script>
+<style id="nb-night">
+/* ===== nb-night v2: نایت مود واقعی (کاغذ تیره، متن کرم ملایم، بدون خیرگی) ===== */
+@media screen{
+html.nb-dark{color-scheme:dark;--ink:#eadfc6;--text:#e6d9bf;--bg:#0e0a07;--card-bg:#2c251d;--card-border:#4a3e30;--input-bg:#1c1712;--input-border:#54483a;--toolbar-bg:#2a231b;--muted-text:#a99c82;--pp:#241e17;--cd:#2c251d;--straw:#4d3f22;--t1:#3a2d33;--t2:#2f3a33;--t3:#3a3526;--accd:#f0a3b8;--ml:rgba(229,143,168,.3)}
+html.nb-dark::after{background:radial-gradient(ellipse 65% 60% at 80% 6%,rgba(255,170,80,.09),transparent 70%)!important}
+html.nb-dark body::after{background:radial-gradient(ellipse 65% 60% at 80% 6%,rgba(255,170,80,.09),transparent 70%)!important}
+html.nb-dark body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 30%,#1d1510,#0c0806 78%)!important;color:var(--text)!important}
+html.nb-dark body #dark-mode-toggle{background:#2b2118!important;border:1.5px dashed #a87b3c!important;color:#e3c26d!important;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+html.nb-dark body>header{background:repeating-linear-gradient(transparent 0 31px,rgba(227,194,109,.07) 31px 32px),#241e17!important;border-bottom:3px solid #4a3e30!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important}
+html.nb-dark body>header .page-title{color:#f0e4c9!important;-webkit-text-fill-color:#f0e4c9!important}
+html.nb-dark body>header .mobile-menu-toggle{color:#eadfc6;background:rgba(227,194,109,.1);border-color:rgba(227,194,109,.4)}
+html.nb-dark body>header .btn-back{background:#7a3a52!important;color:#fbeaf0!important}
+html.nb-dark body>header .header-btns button{background:#3a2c1d!important;color:#f3dc93!important;border-color:#a87b3c!important}
+html.nb-dark body>header .header-btns a{color:#eadfc6!important;border-color:#8a7a5c!important}
+html.nb-dark body .project-toolbar{background:#2a231b!important;border-bottom:2px dashed #4a3e30!important}
+html.nb-dark .project-toolbar span,html.nb-dark .project-toolbar label{color:#e6d9bf!important}
+html.nb-dark body .btn-toolbar.btn-toolbar{background:#2f271e!important;color:var(--accd)!important;border-color:#6b5a44!important}
+html.nb-dark .btn-toolbar-danger,html.nb-dark body .btn-toolbar-danger.btn-toolbar{background:#6e2a2a!important;color:#ffdada!important;border-color:#8f4040!important}
+html.nb-dark body .mascot-box.mascot-box{background:#4d3f22!important;box-shadow:0 6px 12px rgba(0,0,0,.5)!important}
+html.nb-dark body .mascot-box.mascot-box .mascot-text{color:#f3e3b4!important}
+html.nb-dark body .mascot-emoji svg{filter:brightness(.8)}
+html.nb-dark body nav .nav-link{color:#eadfc6!important;border-color:#4a3e30!important}
+html.nb-dark body nav .nav-link:nth-child(1){background:#5a3340!important}
+html.nb-dark body nav .nav-link:nth-child(2){background:#2f4a3c!important}
+html.nb-dark body nav .nav-link:nth-child(3){background:#5a4a1f!important}
+html.nb-dark body nav .nav-link:nth-child(4){background:#2f435c!important}
+html.nb-dark body nav .nav-link:nth-child(5){background:#41355f!important}
+html.nb-dark body nav .nav-link:nth-child(6){background:#3d4a24!important}
+html.nb-dark body nav .nav-link:nth-child(7){background:#4f3a5e!important}
+html.nb-dark body nav .nav-link:nth-child(8){background:#5a3a4c!important}
+html.nb-dark body nav .nav-link:nth-child(9){background:#5a4030!important}
+html.nb-dark body nav .nav-link:nth-child(10){background:#4a4a28!important}
+html.nb-dark body nav .nav-link:nth-child(11){background:#5a3340!important}
+html.nb-dark body nav .nav-link:nth-child(12){background:#2f4a4c!important}
+html.nb-dark body nav .nav-link:not(.active){filter:brightness(.9)}
+html.nb-dark body nav .nav-link.active{background:#241e17!important;color:#f6ecd2!important}
+html.nb-dark body .nav-wrapper nav{border-bottom-color:#4a3e30!important}
+html.nb-dark body .main-wrapper{background:repeating-linear-gradient(transparent 0 35px,rgba(227,194,109,.06) 35px 36px),linear-gradient(to left,transparent 46px,rgba(229,143,168,.28) 46px 47px,transparent 47px),#241e17!important}
+@media(max-width:600px){html.nb-dark body .main-wrapper{background:repeating-linear-gradient(transparent 0 35px,rgba(227,194,109,.06) 35px 36px),#241e17!important}}
+html.nb-dark body .layer-card{background:#2c251d!important;border:1px solid #4a3e30!important;border-top:5px solid var(--ca)!important;box-shadow:2px 3px 0 #1a1510,0 8px 18px rgba(0,0,0,.45)!important}
+html.nb-dark .layer-card::before,html.nb-dark .layer-card::after{opacity:.7}
+html.nb-dark .section-title,html.nb-dark .layer-card h3,html.nb-dark h1,html.nb-dark h2,html.nb-dark h3,html.nb-dark p,html.nb-dark label,html.nb-dark .label,html.nb-dark .sub-label{color:#eadfc6!important}
+html.nb-dark .muted,html.nb-dark small{color:var(--muted-text)!important}
+html.nb-dark textarea,html.nb-dark input,html.nb-dark select{background:#1c1712!important;color:#eadfc6!important;border-color:#54483a!important}
+html.nb-dark textarea::placeholder,html.nb-dark input::placeholder{color:#8f836b!important}
+html.nb-dark textarea:focus,html.nb-dark input:focus,html.nb-dark select:focus{border-color:#c99a3e!important}
+html.nb-dark body .nav-link{text-shadow:none}
+html.nb-dark .section-title,html.nb-dark .layer-card h3,html.nb-dark .layer-card h2{border-bottom-color:#54483a!important}
+html.nb-dark hr{border-color:#4a3e30}
+html.nb-dark .nav-wrapper::after{background:linear-gradient(to left,rgba(36,30,23,0),#241e17 85%)!important}html.nb-dark .nav-wrapper::before{color:#8f836b}
+
+html.nb-dark[data-tab="0"]{--accd:#f0a3b8}html.nb-dark[data-tab="1"]{--accd:#8fd1b0}html.nb-dark[data-tab="2"]{--accd:#e3c26d}html.nb-dark[data-tab="3"]{--accd:#9cc4ec}html.nb-dark[data-tab="4"]{--accd:#c3b2ee}html.nb-dark[data-tab="5"]{--accd:#9cc4ec}html.nb-dark[data-tab="6"]{--accd:#c3b2ee}html.nb-dark[data-tab="7"]{--accd:#e5a8da}
+}
+</style>
+<link rel="stylesheet" href="theme-day.css?v=1">
+</head>
+<body>
+
+<button id="dark-mode-toggle" data-click="toggleDarkMode" title="حالت شب/روز" aria-label="حالت شب/روز">🌙</button>
+
+<header style="background-color: #312e81; color: #ffffff; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; box-sizing: border-box;">
+
+    <div class="header-topline">
+        <a href="index.html" class="btn-back" style="background-color: #7c3aed; color: #ffffff; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold; border: 1px solid #c4b5fd;">
+            🏠 بازگشت
+        </a>
+
+        <button class="mobile-menu-toggle" data-click="toggleMobileMenu" title="منو" aria-label="باز کردن منو">☰</button>
+
+        <h1 class="page-title" style="margin: 0; font-size: 1.8rem; font-family: 'Vazirmatn', Tahoma, sans-serif; font-weight: 900; color: #facc15;">
+            📖 دفترچه کتاب‌خوان
+        </h1>
+    </div>
+
+    <div class="header-btns" id="headerBtns">
+        <a href="https://t.me/fatemehamiri1381" target="_blank" style="background-color: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem;">
+    👤 ارتباط با سازنده
+</a>
+    </div>
+</header>
+
+<div class="project-toolbar" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:14px 20px; background:#e0e7ff; border-bottom:1px solid #c7d2fe;">
+    <div style="display:flex; align-items:center; gap:8px;">
+        <label for="project-select" style="font-weight:bold; color:#312e81; font-size:0.9rem;">📖 کتاب/پروژه:</label>
+        <select id="project-select" onchange="switchProject(this.value)" style="padding:8px 12px; border-radius:8px; border:1px solid #818cf8; font-family:inherit; font-size:0.9rem; background:#fff;"></select>
+    </div>
+    <button data-click="createNewProject" class="btn-toolbar">➕ کتاب جدید</button>
+    <button data-click="renameCurrentProject" class="btn-toolbar">✏️ تغییر نام</button>
+    <button data-click="deleteCurrentProject" class="btn-toolbar-danger">🗑️ حذف پروژه</button>
+    <button data-click="backupCurrentProject" class="btn-toolbar" title="فایل بک‌آپ رو ذخیره کن تا بعداً بتونی همین‌جا ادامه‌ی ویرایشش رو بدی">💾 بک‌آپ پروژه (برای ادامه‌ی ویرایش بعداً)</button>
+    <button data-click="triggerRestoreFilePicker" class="btn-toolbar" title="یه فایل بک‌آپ رو به‌عنوان پروژه‌ی جدید بارگذاری کن">📂 بارگذاری بک‌آپ</button>
+    <input type="file" id="restore-file-input" accept="application/json" style="display:none" onchange="restoreProjectFromFile(this.files[0]); this.value='';">
+
+    <div style="display:flex; align-items:center; gap:6px; margin-right:auto;">
+        <input id="search-box" type="text" placeholder="🔍 جستجو در این کتاب..." style="padding:8px 12px; border-radius:8px; border:1px solid #818cf8; font-family:inherit; font-size:0.85rem; min-width:180px;">
+        <button data-click="searchNotebook" class="btn-toolbar">جستجو</button>
+    </div>
+</div>
+
+<!-- کادر خوش‌آمدگویی (مشابه دفترچه نویسنده) -->
+<div class="mascot-box">
+    <span class="mascot-emoji"><svg viewBox="0 0 150 130" aria-hidden="true"><path d="M12 104q63 14 126 0" fill="none" stroke="#3a2a3f" stroke-width="3" stroke-linecap="round" opacity=".35"/><path d="M75 30q-30-14-62-6v70q32-8 62 6z" fill="#fffaf0" stroke="#3a2a3f" stroke-width="3" stroke-linejoin="round"/><path d="M75 30q30-14 62-6v70q-32-8-62 6z" style="fill:var(--tint)" stroke="#3a2a3f" stroke-width="3" stroke-linejoin="round"/><path d="M75 30v70" stroke="#3a2a3f" stroke-width="3" stroke-linecap="round"/><path d="M26 42q20-3 38 4M26 56q20-3 38 4M26 70q20-3 38 4M26 84q14-2 26 2" fill="none" stroke="#3a2a3f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><path d="M86 46q18-7 38-4M86 60q18-7 38-4M86 74q18-7 38-4" fill="none" stroke="#3a2a3f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><path d="M104 24v30l7-6 7 6V22" style="fill:var(--accd)" stroke="#3a2a3f" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+    <p class="mascot-text">
+        سلام کتاب‌خوان! امروز چه کتابی رو ثبت می‌کنی؟
+    </p>
+</div>
+
+<!-- منوی ناوبری (مشابه دفترچه نویسنده با استایل‌های درشت‌تر) -->
+<div class="nav-wrapper">
+<nav>
+    <button class="nav-link active" data-open-tab="tab1">🏷️ شناسنامه</button>
+    <button class="nav-link" data-open-tab="tab2">🎯 پیش‌شروع</button>
+    <button class="nav-link" data-open-tab="tab3">👤 شخصیت‌ها</button>
+    <button class="nav-link" data-open-tab="tab4">🌍 جهان و سبک</button>
+    <button class="nav-link" data-open-tab="tab5">🔍 تحلیل و معما</button>
+    <button class="nav-link" data-open-tab="tab7">💎 گنجینه</button>
+    <button class="nav-link" data-open-tab="tab6">✍️ نگاه نویسنده</button>
+    <button class="nav-link" data-open-tab="tab8">🎬 اقتباس و پایان</button>
+</nav>
+</div>
+
+<!-- تب ۱: شناسنامه -->
+<div id="tab1" class="tab-content active">
+    <div class="layer-card">
+        <h3>📖 هویت این کتاب</h3>
+
+        <label>📚 این کتاب چیست؟</label>
+        <textarea id="read-info"
+            placeholder="نام کتاب، نویسنده، ژانر، ناشر و هر اطلاعاتی که لازم می‌دانی..."></textarea>
+
+        <label>⭐ تجربه تو از این کتاب (امتیاز + حس کلی)</label>
+        <textarea id="read-score-main"
+            placeholder="فقط عدد نیست؛ حس کلی، رضایت، خستگی، هیجان یا هر چیزی که بعد از خواندن ماند..."></textarea>
+    </div>
+</div>
+
+ <!-- تب ۲: قبل از ورود به داستان -->
+<div id="tab2" class="tab-content">
+    <div class="layer-card">
+        <h3>🚪 قبل از ورود به داستان</h3>
+
+        <label>🎯 چرا این کتاب را انتخاب کردی؟</label>
+        <textarea id="read-why"
+            placeholder="چه چیزی باعث شد سراغ این کتاب بیایی؟ حس، کنجکاوی، پیشنهاد یا اتفاقی خاص..."></textarea>
+
+        <label>🔮 چه چیزی از این کتاب انتظار داشتی؟</label>
+        <textarea id="read-expect"
+            placeholder="تصور اولیه‌ات از داستان، سبک یا پایان آن..."></textarea>
+
+        <label>👁️ اولین برداشتت از کتاب چه بود؟</label>
+        <textarea id="read-first-look"
+            placeholder="جلد، خلاصه، نام کتاب یا حس اولیه قبل از شروع..."></textarea>
+
+        <label>💭 اگر کتاب همان چیزی که فکر می‌کردی نبود، چه شد؟</label>
+        <textarea id="read-preconception-gap"
+            placeholder="چقدر پیش‌بینی‌هایت درست یا غلط از آب درآمد؟"></textarea>
+    </div>
+</div>
+
+<!-- تب ۳: شخصیت‌ها -->
+<div id="tab3" class="tab-content">
+    <div class="layer-card">
+        <h3>👤 آدم‌های این داستان</h3>
+
+        <label>✨ چه کسانی در ذهنت ماندند؟</label>
+        <textarea id="read-chars-main"
+            placeholder="شخصیت‌های محبوب، منفور، پیچیده یا واقعی... چیزی که باعث شد در ذهنت بمانند"></textarea>
+
+        <label>🫀 اگر جای او بودی چه کار می‌کردی؟</label>
+        <textarea id="read-empathy"
+            placeholder="حس، انتخاب‌ها، تصمیم‌ها و همذات‌پنداری تو با شخصیت‌ها"></textarea>
+
+        <label>🔗 رابطه‌ها و برخوردها</label>
+        <textarea id="read-relations"
+            placeholder="بهترین رابطه‌ها، بدترین‌ها، تنش‌ها، عشق‌ها، خیانت‌ها یا پیوندها"></textarea>
+
+        <label>💡 کدام شخصیت می‌تواند وارد داستان‌های تو شود؟</label>
+        <textarea id="read-character-transfer"
+            placeholder="کدام شخصیت الهام‌بخش یک کاراکتر جدید در نوشته‌های توست؟"></textarea>
+    </div>
+</div>
+
+<!-- تب ۴: جهان و سبک -->
+<div id="tab4" class="tab-content">
+    <div class="layer-card">
+        <h3>🌍 جهان و زبان داستان</h3>
+
+        <label>🌌 جهانی که در این کتاب ساخته شده</label>
+        <textarea id="read-world-detail"
+            placeholder="قوانین دنیا، حس و حال فضا، میزان باورپذیری، مکان‌ها، سیستم قدرت یا جادو..."></textarea>
+
+        <label>✍️ سبک روایت نویسنده</label>
+        <textarea id="read-style-detail"
+            placeholder="ریتم داستان، دیالوگ‌ها، توصیف‌ها، زاویه دید، تعلیق و نوع روایت..."></textarea>
+
+        <label>💡 چیزی که دوست داری از این جهان یا سبک در نوشته‌های خودت قرض بگیری</label>
+        <textarea id="read-style-takeaway"
+            placeholder="ایده، حس، تکنیک یا فضایی که می‌خواهی در داستان‌های خودت استفاده کنی..."></textarea>
+    </div>
+</div>
+
+   <!-- تب ۵: تحلیل و کشف -->
+<div id="tab5" class="tab-content">
+    <div class="layer-card">
+        <h3>🔍 تحلیل و کشف</h3>
+
+        <label>🧩 چه رازها یا معماهایی را حدس زدی؟</label>
+        <textarea id="read-guesses-detail"
+            placeholder="پیش‌بینی‌ها، قاتل، پایان، هویت شخصیت‌ها یا هر حدسی که داشتی..."></textarea>
+
+        <label>🧐 چه چیزهایی نظرت را جلب کرد؟</label>
+        <textarea id="read-analysis-detail"
+            placeholder="نقاط قوت، ضعف، سوتی‌ها، غافلگیری‌ها یا جزئیاتی که توجهت را جلب کردند..."></textarea>
+
+        <label>❓ هنوز چه سؤال‌هایی در ذهنت مانده؟</label>
+        <textarea id="read-questions-detail"
+            placeholder="ابهام‌ها، پایان باز یا سؤال‌هایی که کتاب برایت باقی گذاشت..."></textarea>
+    </div>
+</div>
+<!-- تب ۷: گنجینه -->
+<div id="tab7" class="tab-content">
+    <div class="layer-card">
+
+        <h3>📚 چه چیزی از این کتاب با تو ماند؟</h3>
+
+        <label>👤 شخصیتی که یادت نمی‌رود</label>
+        <textarea id="read-memory-character" placeholder="نام شخصیت یا دلیل ماندگاری..."></textarea>
+
+        <label>🎬 صحنه‌ای که یادت نمی‌رود</label>
+        <textarea id="read-memory-scene" placeholder="صحنه را توصیف کن..."></textarea>
+
+        <label>💬 دیالوگ ماندگار</label>
+        <textarea id="read-memory-dialogue" placeholder="دیالوگ را بنویس..."></textarea>
+
+        <label>🌫️ توصیفی که یادت نمی‌رود</label>
+        <textarea id="read-memory-description" placeholder="توصیف را بنویس..."></textarea>
+
+        <label>❤️ احساسی که این کتاب در تو بیدار کرد</label>
+        <textarea id="read-memory-feeling" placeholder="چه احساسی داشتی؟"></textarea>
+
+    </div>
+</div>
+
+
+	<!-- تب ۶: نگاه نویسنده -->
+<div id="tab6" class="tab-content">
+    <div class="layer-card">
+        <h3>✍️ کارگاه نویسنده</h3>
+
+        <label>📖 از این نویسنده چه چیزی یاد گرفتی؟</label>
+        <textarea id="read-lessons-detail" placeholder="مثلاً شخصیت‌پردازی، دیالوگ، تعلیق، روایت، فضاسازی یا هر تکنیکی که از این کتاب آموختی..."></textarea>
+
+        <label>🎯 دوست داری چه چیزی را در نوشته‌های خودت استفاده کنی؟</label>
+        <textarea id="read-my-ideas-detail" placeholder="سبک، تکنیک یا ایده‌ای که می‌خواهی در آثار خودت به کار ببری..."></textarea>
+
+        <label>💡 این کتاب چه ایده‌هایی به ذهنت رساند؟</label>
+        <textarea id="read-writing-ideas" placeholder="ایده‌ی داستان، شخصیت، صحنه، جهان‌سازی یا هر جرقه‌ای که موقع خواندن به ذهنت رسید..."></textarea>
+    </div>
+</div>
+
+<!-- تب ۸: بعد از آخرین صفحه -->
+<div id="tab8" class="tab-content">
+    <div class="layer-card">
+
+        <h3>🌙 بعد از آخرین صفحه</h3>
+
+        <label>🎬 اگر فیلم یا سریال می‌شد...</label>
+        <textarea id="read-adapt-detail" placeholder="بازیگر، کارگردان، موسیقی یا حتی سبک فیلم..."></textarea>
+
+        <label>💭 چیزی که بعد از تمام شدن کتاب با تو ماند</label>
+        <textarea id="read-end-detail" placeholder="فکر، احساس، پیام یا حرفی که دوست داشتی به نویسنده بزنی..."></textarea>
+
+        <label>📚 اگر این کتاب را دوست داشتی، بعدش چه بخوانی؟</label>
+        <textarea id="read-archive-detail" placeholder="کتاب‌های مشابه، پیشنهادها یا کتاب‌هایی که یاد این اثر انداختند..."></textarea>
+
+    </div>
+</div>
+<script>
+window.nbSerial = window.nbSerial || (function () { var q = Promise.resolve(); return function (fn) { var r = q.then(fn); q = r.catch(function () {}); return r; }; })();
+
+/* ======================================================
+   کدهای مشترک بین صفحات سایت «دفترچه من»
+   (قبلاً این توابع توی چند فایل جدا کپی شده بودن)
+   ====================================================== */
+
+/* ---------- حالت شب/روز ---------- */
+function toggleDarkMode() {
+    const isDark = document.documentElement.classList.toggle('nb-dark');
+    localStorage.setItem('nb-dark-mode', isDark ? '1' : '0');
+    const btn = document.getElementById('dark-mode-toggle');
+    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('dark-mode-toggle');
+    if (btn) {
+        btn.textContent = document.documentElement.classList.contains('nb-dark') ? '☀️' : '🌙';
+    }
+});
+
+/* ---------- منوی کشویی هدر در موبایل ---------- */
+function toggleMobileMenu() {
+    const menu = document.getElementById('headerBtns');
+    if (menu) menu.classList.toggle('open');
+}
+
+/* ======================================================
+   رفع مشکل اسکرول با کیبورد (Windows/دسکتاپ)
+   وقتی روی دکمه‌ای کلیک می‌شه، فوکوس روش می‌مونه. اگه اون دکمه
+   داخل یه container باشه که فقط افقی اسکرول می‌شه (مثل nav)،
+   مرورگر با زدن Page Up/Down یا کلیدهای جهت‌دار سعی می‌کنه همون
+   container رو اسکرول کنه (که عمودی جایی برای اسکرول نداره) و
+   دیگه به صفحه‌ی اصلی نمی‌رسه؛ در نتیجه اسکرول کیبورد قفل می‌شه.
+   راه‌حل: بعد از هر کلیک روی دکمه/لینک، فوکوس رو آزاد می‌کنیم تا
+   کیبورد دوباره کل صفحه رو اسکرول کنه. (فوکوس با تب کیبورد دست‌نخورده
+   می‌مونه چون این فقط بعد از «کلیک» اجرا می‌شه.)
+   ====================================================== */
+document.addEventListener('click', (e) => {
+    const el = e.target.closest('button, a');
+    if (el) requestAnimationFrame(() => el.blur());
+});
+
+/* ======================================================
+   مودال سفارشی به‌جای prompt/confirm بومی مرورگر
+   توی حالت standalone (نصب‌شده روی صفحه‌ی اصلی موبایل) این
+   دیالوگ‌های بومی خیلی وقت‌ها نمایش داده نمی‌شن؛ این نسخه با
+   HTML/CSS خودمون همه‌جا یکسان کار می‌کنه.
+   ====================================================== */
+function nbBuildModal({ message, withInput, defaultValue, danger }) {
+    return new Promise((resolve) => {
+        const prevFocus = document.activeElement;
+        const overlay = document.createElement('div');
+        overlay.className = 'nb-modal-overlay';
+
+        const box = document.createElement('div');
+        box.className = 'nb-modal-box';
+
+        const msg = document.createElement('div');
+        msg.className = 'nb-modal-message';
+        msg.textContent = message;
+        box.appendChild(msg);
+
+        let input = null;
+        if (withInput) {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'nb-modal-input';
+            input.value = defaultValue || '';
+            box.appendChild(input);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'nb-modal-actions';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'nb-modal-btn nb-modal-btn-cancel';
+        cancelBtn.textContent = 'انصراف';
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'nb-modal-btn ' + (danger ? 'nb-modal-btn-danger' : 'nb-modal-btn-ok');
+        okBtn.textContent = danger ? 'حذف کن' : 'تأیید';
+
+        actions.appendChild(cancelBtn);
+        actions.appendChild(okBtn);
+        box.appendChild(actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+
+        function close(result) {
+            overlay.remove();
+            document.removeEventListener('keydown', onKeydown);
+            if (prevFocus && prevFocus.focus) prevFocus.focus();
+            resolve(result);
+        }
+
+        function onKeydown(ev) {
+            if (ev.key === 'Escape') { ev.preventDefault(); close(withInput ? null : false); }
+            if (ev.key === 'Enter') { ev.preventDefault(); okBtn.click(); }
+        }
+
+        cancelBtn.addEventListener('click', () => close(withInput ? null : false));
+        okBtn.addEventListener('click', () => close(withInput ? (input.value.trim() || null) : true));
+        overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(withInput ? null : false); });
+        document.addEventListener('keydown', onKeydown);
+
+        (input || okBtn).focus();
+        if (input) input.select();
+    });
+}
+
+function nbPrompt(message, defaultValue) {
+    return nbBuildModal({ message, withInput: true, defaultValue });
+}
+
+function nbConfirm(message, danger) {
+    return nbBuildModal({ message, withInput: false, danger });
+}
+
+/* ======================================================
+   ذخیره‌سازی با ظرفیت بالا (IndexedDB)
+   localStorage معمولاً فقط ۵-۱۰ مگابایت جا داره. برای اینکه
+   کاربرهایی که متن زیاد می‌نویسن به این سقف نخورن، داده‌ی
+   هر پروژه رو توی IndexedDB نگه می‌داریم (ظرفیتش خیلی بیشتره)
+   و فقط اطلاعات کوچیک (لیست پروژه‌ها و پروژه‌ی فعال) توی
+   localStorage می‌مونه چون سریع و همزمانه.
+   ====================================================== */
+const NB_IDB_NAME = 'nb-storage';
+const NB_IDB_STORE = 'projectData';
+let _nbIdbPromise = null;
+
+function nbIdbOpen() {
+    if (_nbIdbPromise) return _nbIdbPromise;
+    _nbIdbPromise = new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) { reject(new Error('IndexedDB not supported')); return; }
+        const req = indexedDB.open(NB_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(NB_IDB_STORE)) {
+                req.result.createObjectStore(NB_IDB_STORE);
+            }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+    return _nbIdbPromise;
+}
+
+async function nbIdbGet(key) {
+    try {
+        const db = await nbIdbOpen();
+        return await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readonly');
+            const req = tx.objectStore(NB_IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+            req.onerror = () => reject(req.error);
+        });
+    } catch (e) { return null; }
+}
+
+async function nbIdbSet(key, value) {
+    try {
+        const db = await nbIdbOpen();
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readwrite');
+            tx.objectStore(NB_IDB_STORE).put(value, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+        return true;
+    } catch (e) { return false; }
+}
+
+async function nbIdbDelete(key) {
+    try {
+        const db = await nbIdbOpen();
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readwrite');
+            tx.objectStore(NB_IDB_STORE).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+        return true;
+    } catch (e) { return false; }
+}
+
+/* ======================================================
+   سیستم چند پروژه‌ای (دفترچه نویسندگی و دفترچه کتاب‌خوان)
+   قبلاً این منطق توی دو فایل جدا و تقریباً عین هم کپی شده بود؛
+   حالا یک نسخه‌ی مشترک با تنظیمات جدا برای هر صفحه.
+   ====================================================== */
+function createProjectManager(cfg) {
+    const NS = cfg.ns;
+    const PROJECTS_KEY = `${NS}-projects`;
+    const ACTIVE_KEY = `${NS}-active-project`;
+    const MIGRATED_FLAG = `${NS}-idb-migrated`;
+    const projDataKey = (id) => `${NS}-proj-${id}`;
+
+    function getProjects() {
+        try { return JSON.parse(localStorage.getItem(PROJECTS_KEY)) || []; }
+        catch (e) { return []; }
+    }
+    function saveProjects(list) { localStorage.setItem(PROJECTS_KEY, JSON.stringify(list)); }
+    function getActiveId() { return localStorage.getItem(ACTIVE_KEY); }
+    function setActiveId(id) { localStorage.setItem(ACTIVE_KEY, id); }
+    function uid() { return 'p' + Date.now() + Math.floor(Math.random() * 1000); }
+
+    async function getProjectData(id) {
+        const fromIdb = await nbIdbGet(projDataKey(id));
+        if (fromIdb) return fromIdb;
+        try {
+            const legacy = JSON.parse(localStorage.getItem(projDataKey(id)) || 'null');
+            return legacy || {};
+        } catch (e) { return {}; }
+    }
+
+    async function setProjectData(id, data) {
+        const ok = await nbIdbSet(projDataKey(id), data);
+        if (ok) {
+            localStorage.removeItem(projDataKey(id));
+        } else {
+            try {
+                localStorage.setItem(projDataKey(id), JSON.stringify(data));
+            } catch (e) {
+                alert('حافظه‌ی مرورگر پر شده. لطفاً یکی از پروژه‌های قدیمی رو حذف کن تا بشه ادامه داد.');
+            }
+        }
+    }
+
+    async function deleteProjectData(id) {
+        await nbIdbDelete(projDataKey(id));
+        localStorage.removeItem(projDataKey(id));
+    }
+
+    async function migrateAndInit() {
+        let projects = getProjects();
+        if (projects.length === 0) {
+            const legacyData = {};
+            let hasLegacy = false;
+            document.querySelectorAll('textarea').forEach(t => {
+                const v = localStorage.getItem(t.id);
+                if (v) { hasLegacy = true; legacyData[t.id] = v; }
+            });
+            const id = uid();
+            projects = [{ id, name: hasLegacy ? cfg.legacyName : cfg.firstItemName }];
+            saveProjects(projects);
+            setActiveId(id);
+            await setProjectData(id, legacyData);
+        } else if (!localStorage.getItem(MIGRATED_FLAG)) {
+            // انتقال یک‌باره‌ی داده‌های قدیمی از localStorage به IndexedDB
+            for (const p of projects) {
+                const raw = localStorage.getItem(projDataKey(p.id));
+                if (raw) {
+                    try {
+                        await nbIdbSet(projDataKey(p.id), JSON.parse(raw));
+                        localStorage.removeItem(projDataKey(p.id));
+                    } catch (e) { /* اگه خطا داد، نسخه‌ی قدیمی دست‌نخورده می‌مونه */ }
+                }
+            }
+        }
+        localStorage.setItem(MIGRATED_FLAG, '1');
+        if (!getActiveId() || !projects.find(p => p.id === getActiveId())) {
+            setActiveId(projects[0].id);
+        }
+    }
+
+    function renderProjectSelector() {
+        const select = document.getElementById('project-select');
+        const projects = getProjects();
+        const activeId = getActiveId();
+        select.innerHTML = '';
+        projects.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.name;
+            if (p.id === activeId) opt.selected = true;
+            select.appendChild(opt);
+        });
+    }
+
+    async function loadActiveProjectIntoForm() {
+        const id = getActiveId();
+        const data = await getProjectData(id);
+        document.querySelectorAll('textarea[id]').forEach(t => {
+            t.value = data[t.id] || '';
+        });
+    }
+
+    async function switchProject(id) {
+        setActiveId(id);
+        await loadActiveProjectIntoForm();
+    }
+
+    async function createNewProject() {
+        // به‌جای window.prompt (که توی PWA نصب‌شده روی موبایل/iOS
+        // خیلی وقت‌ها اصلاً نمایش داده نمی‌شه) از مودال خودمون استفاده می‌کنیم
+        const name = await nbPrompt(cfg.newPromptText, cfg.newPromptDefault);
+        if (!name) return;
+        const id = uid();
+        const projects = getProjects();
+        projects.push({ id, name });
+        saveProjects(projects);
+        await setProjectData(id, {});
+        setActiveId(id);
+        renderProjectSelector();
+        await loadActiveProjectIntoForm();
+    }
+
+    async function renameCurrentProject() {
+        const id = getActiveId();
+        const projects = getProjects();
+        const proj = projects.find(p => p.id === id);
+        if (!proj) return;
+        const name = await nbPrompt(cfg.renamePromptText, proj.name);
+        if (!name) return;
+        proj.name = name;
+        saveProjects(projects);
+        renderProjectSelector();
+    }
+
+    async function deleteCurrentProject() {
+        const projects = getProjects();
+        if (projects.length <= 1) {
+            await nbConfirm(cfg.minItemsAlert);
+            return;
+        }
+        const id = getActiveId();
+        const proj = projects.find(p => p.id === id);
+        const ok = await nbConfirm(cfg.deleteConfirm(proj.name), true);
+        if (!ok) return;
+
+        await deleteProjectData(id);
+        const remaining = projects.filter(p => p.id !== id);
+        saveProjects(remaining);
+        setActiveId(remaining[0].id);
+        renderProjectSelector();
+        await loadActiveProjectIntoForm();
+    }
+
+    async function saveActiveProjectField(textarea) {
+        const id = getActiveId();
+        const key = textarea.id;
+        /* صف مشترک با extras.js: نوشتن‌ها پشت‌سرهم انجام می‌شوند تا هیچ ذخیره‌ای روی ذخیره‌ی دیگر نیفتد */
+        return window.nbSerial(async function () {
+            const data = await getProjectData(id);
+            data[key] = textarea.value;
+            await setProjectData(id, data);
+        });
+    }
+
+    async function backupCurrentProject() {
+        const id = getActiveId();
+        const projects = getProjects();
+        const proj = projects.find(p => p.id === id);
+        if (!proj) return;
+        const data = await getProjectData(id);
+        const payload = { app: NS, name: proj.name, exportedAt: new Date().toISOString(), data };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${proj.name}-backup.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    }
+
+    async function restoreProjectFromFile(file) {
+        if (!file) return;
+        try {
+            const text = await file.text();
+            const payload = JSON.parse(text);
+            if (!payload || typeof payload.data !== 'object' || payload.data === null || Array.isArray(payload.data)) {
+                await nbConfirm('فایل بک‌آپ معتبر نیست.');
+                return;
+            }
+            if (payload.app && payload.app !== NS) {
+                await nbConfirm('این فایل بک‌آپ مال دفترچه‌ی دیگری است و اینجا بازیابی نمی‌شود.');
+                return;
+            }
+            const name = payload.name ? `${payload.name} (بازیابی‌شده)` : cfg.newPromptDefault + ' (بازیابی‌شده)';
+            const id = uid();
+            const projects = getProjects();
+            projects.push({ id, name });
+            saveProjects(projects);
+            await setProjectData(id, payload.data);
+            setActiveId(id);
+            renderProjectSelector();
+            await loadActiveProjectIntoForm();
+        } catch (e) {
+            await nbConfirm('خطا در خواندن فایل بک‌آپ. مطمئن شو فایل درستی انتخاب کردی.');
+        }
+    }
+
+    return {
+        getProjects, getActiveId, setActiveId,
+        migrateAndInit, renderProjectSelector, loadActiveProjectIntoForm,
+        switchProject, createNewProject, renameCurrentProject, deleteCurrentProject,
+        saveActiveProjectField, backupCurrentProject, restoreProjectFromFile
+    };
+}
+</script>
+<script>
+// ۳. موتور چاپ کامل دفترچه
+
+function printAllTabs(){
+
+    const tabs = [
+
+        {id:"tab1", title:"🏷️ شناسنامه"},
+        {id:"tab2", title:"🎯 پیش‌شروع"},
+        {id:"tab3", title:"👤 شخصیت‌ها"},
+        {id:"tab4", title:"🌍 جهان و سبک"},
+        {id:"tab5", title:"🔍 تحلیل و معما"},
+        {id:"tab7", title:"💎 گنجینه"},
+        {id:"tab6", title:"✍️ نگاه نویسنده"},
+        {id:"tab8", title:"🎬 اقتباس و پایان"}
+
+    ];
+
+
+    let contentHtml = `
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>دفترچه کتاب‌خوان</title>
+
+<link rel="stylesheet" href="fonts.css">
+
+<style>
+
+@page{
+    size:A4;
+    margin:20mm;
+}
+
+
+body{
+
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+    line-height:2;
+    color:#111;
+    padding:20px;
+
+}
+
+
+h1{
+
+    text-align:center;
+    color:#312e81;
+    margin-bottom:40px;
+
+}
+
+
+
+/* هر تب از صفحه جدید شروع شود */
+
+.section-title{
+
+    font-size:22px;
+    font-weight:bold;
+    color:#5b21b6;
+
+    border-bottom:2px solid #ddd;
+
+    margin-top:35px;
+    padding-bottom:10px;
+
+    page-break-before:always;
+    break-before:page;
+
+}
+
+
+.section-title:first-of-type{
+
+    page-break-before:auto;
+    break-before:auto;
+
+}
+
+
+
+/* هر سوال */
+
+.box{
+
+    margin-bottom:45px;
+
+    padding:20px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+
+    /* اجازه شکستن متن بلند */
+
+    page-break-inside:auto;
+    break-inside:auto;
+
+}
+
+
+
+/* عنوان سوال */
+
+.label{
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    color:#312e81;
+
+    margin-bottom:20px;
+
+
+    page-break-after:avoid;
+    break-after:avoid;
+
+}
+
+
+
+/* جواب */
+
+.value{
+
+    white-space:pre-wrap;
+
+    line-height:2;
+
+    font-size:15px;
+
+    overflow-wrap:break-word;
+
+}
+
+
+
+/* دکمه پشتیبان */
+
+.no-print{
+
+    display:block;
+
+}
+
+
+.back-print-btn{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+
+.back-print-btn button{
+
+    background:#5b21b6;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 25px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+
+
+/* پایین صفحه */
+
+.print-footer{
+
+    position:fixed;
+
+    bottom:10px;
+
+    left:0;
+
+    right:0;
+
+    text-align:center;
+
+    font-size:12px;
+
+    color:#666;
+
+}
+
+
+
+@media print{
+
+    .no-print{
+
+        display:none !important;
+
+    }
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>
+📖 دفترچه کتاب‌خوان من
+</h1>
+
+
+
+<div class="no-print back-print-btn">
+
+<button data-click="closeWindow">
+
+❌ بستن صفحه چاپ
+
+</button>
+
+</div>
+
+
+`;
+
+
+function escapeHTML(str){
+
+    return str
+
+    .replace(/&/g,"&amp;")
+
+    .replace(/</g,"&lt;")
+
+    .replace(/>/g,"&gt;");
+
+}
+
+
+
+tabs.forEach(tab=>{
+
+
+    const section = document.getElementById(tab.id);
+
+
+    if(!section) return;
+
+
+
+    contentHtml += `
+
+    <div class="section-title">
+
+        ${tab.title}
+
+    </div>
+
+    `;
+
+
+
+    const fields = section.querySelectorAll("textarea");
+
+
+
+    fields.forEach(field=>{
+
+
+        if(field.value.trim() !== ""){
+
+
+            const label = field.parentElement.querySelector("label");
+
+
+
+            contentHtml += `
+
+            <div class="box">
+
+
+                <div class="label">
+
+                    ${label ? label.innerText : "بخش"}
+
+                </div>
+
+
+
+                <div class="value">
+
+                    ${escapeHTML(field.value.trim()).replace(/\n/g,"<br>")}
+
+                </div>
+
+
+            </div>
+
+
+            `;
+
+
+        }
+
+
+    });
+
+
+});
+
+
+
+contentHtml += `
+
+
+<div class="print-footer">
+
+📖 دفترچه کتاب‌خوان
+
+</div>
+
+
+</body>
+
+</html>
+
+
+`;
+
+
+
+const printWindow = window.open("", "_blank");
+
+
+
+if(!printWindow){
+
+    alert("اجازه باز شدن پنجره جدید داده نشده است.");
+
+    return;
+
+}
+
+
+
+printWindow.document.open();
+
+printWindow.document.write(contentHtml);
+
+printWindow.document.close();
+
+
+
+printWindow.onload = function(){
+
+
+    printWindow.focus();
+
+
+    setTimeout(function(){
+
+        printWindow.print();
+
+    },500);
+
+
+
+    printWindow.onafterprint = function(){
+
+        printWindow.close();
+
+    };
+
+
+};
+
+
+}
+// ====== سیستم چند پروژه‌ای دفترچه کتاب‌خوان (منطق مشترک در shared/common.js) ======
+const pm = createProjectManager({
+    ns: 'reader',
+    firstItemName: 'کتاب ۱',
+    legacyName: 'کتاب فعلی',
+    newPromptText: 'نام کتاب جدید را وارد کن:',
+    newPromptDefault: 'کتاب جدید',
+    renamePromptText: 'نام جدید کتاب:',
+    minItemsAlert: 'حداقل یک کتاب باید باقی بماند.',
+    deleteConfirm: (name) => `یادداشت‌های «${name}» برای همیشه حذف شود؟`
+});
+function switchProject(id){ return pm.switchProject(id); }
+function createNewProject(){ return pm.createNewProject(); }
+function renameCurrentProject(){ return pm.renameCurrentProject(); }
+function deleteCurrentProject(){ return pm.deleteCurrentProject(); }
+function backupCurrentProject(){ return pm.backupCurrentProject(); }
+function restoreProjectFromFile(file){ return pm.restoreProjectFromFile(file); }
+function triggerRestoreFilePicker(){ document.getElementById('restore-file-input').click(); }
+
+const textareas = document.querySelectorAll('textarea');
+
+(async function initNotebook(){
+    await pm.migrateAndInit();
+    pm.renderProjectSelector();
+    await pm.loadActiveProjectIntoForm();
+})();
+
+textareas.forEach(textarea => {
+
+    textarea.addEventListener('input',()=>{
+
+        pm.saveActiveProjectField(textarea);
+
+    });
+
+});
+
+// جستجو در یادداشت‌های کتاب فعال
+function searchNotebook(){
+    const query = document.getElementById('search-box').value.trim();
+    document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
+    if(!query) return;
+
+    const match = Array.from(document.querySelectorAll('textarea')).find(t =>
+        t.value.toLowerCase().includes(query.toLowerCase())
+    );
+
+    if(!match){
+        alert('چیزی با این عبارت در این کتاب پیدا نشد.');
+        return;
+    }
+
+    const tabContent = match.closest('.tab-content');
+    if(tabContent){
+        const tabId = tabContent.id;
+        const navBtn = Array.from(document.querySelectorAll('.nav-link'))
+            .find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabId));
+        if(navBtn) navBtn.click();
+    }
+    if(window.nbxReveal) window.nbxReveal(match);
+
+    match.classList.add('search-highlight');
+    match.scrollIntoView({ behavior:'smooth', block:'center' });
+    match.focus();
+    setTimeout(()=> match.classList.remove('search-highlight'), 3000);
+}
+document.getElementById('search-box').addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') searchNotebook();
+});
+
+function openTab(evt, tabName) {
+    // ۱. پنهان کردن تمام محتواهای تب (نمایش/پنهان‌سازی فقط با کلاس انجام می‌شه
+    //    تا انیمیشن fade تعریف‌شده در CSS درست اجرا بشه)
+    const tabContents = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove("active");
+    }
+
+    // ۲. غیرفعال کردن کلاس active از تمام دکمه‌های منو
+    const navLinks = document.getElementsByClassName("nav-link");
+    for (let i = 0; i < navLinks.length; i++) {
+        navLinks[i].classList.remove("active");
+    }
+
+    // ۳. نمایش تب انتخاب شده و فعال کردن دکمه مربوطه
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+<footer style="margin-top: 60px; padding: 20px; text-align: center;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 25px; background-color: #f5f3ff; border: 2px solid #8b5cf6; border-radius: 16px;">
+        
+        <h3 style="color: #4c1d95; font-size: 1.3rem; margin: 0 0 10px 0;">
+            📚 <strong style="color: #6d28d9;">مرجع کتاب‌های پیشنهادی</strong>
+        </h3>
+        
+        <p style="color: #374151; font-size: 0.95rem; line-height: 1.5; margin-bottom: 15px;">
+            دنبال کتاب بعدی می‌گردی؟ فایل PDF «مرجع کتاب‌های پیشنهادی» معرفی و خلاصه‌ی
+            کتاب‌های برتر از ژانرهای مختلف رو به همراه لیست دسته‌بندی‌شده در اختیارت می‌ذاره،
+            تا همیشه یه منبع آماده برای انتخاب کتاب بعدی داشته باشی.
+        </p>
+        
+        <a href="https://t.me/fatemehamiri1381" target="_blank" 
+           style="background-color: #6d28d9; color: #ffffff; padding: 10px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 1rem; display: inline-block; transition: 0.3s;">
+            🚀 سفارش فایل معرفی کتاب در تلگرام
+        </a>
+    </div>
+</footer>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var t;document.addEventListener('input',function(e){var el=e.target;if(!el.matches||!el.matches('textarea'))return;clearTimeout(t);t=setTimeout(function(){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var d=document.createElement('i');d.className='nb-ink';d.style.left=(r.left+14)+'px';d.style.top=Math.min(r.bottom-24,innerHeight-30)+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},950)},1200)})})();
+</script>
+<script src="extras.reader.js?v=38"></script>
+<script src="a11y.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<script>if(localStorage.getItem('nb-dark-mode')==='1'){document.documentElement.classList.add('nb-dark');}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="canonical" href="https://fatemehamiri801.github.io/writer-notebook/about.html">
+<meta name="theme-color" content="#4c1d95">
+
+<meta name="description" content="هدف و داستان دفترچه من؛ ابزاری رایگان و بدون ثبت‌نام برای نویسندگان و کتاب‌خوان‌ها.">
+<meta property="og:title" content="هدف و داستان این ابزار">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fatemehamiri801.github.io/writer-notebook/about.html">
+<meta property="og:image" content="https://fatemehamiri801.github.io/writer-notebook/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="دفترچه من"><meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<title>هدف و داستان این ابزار</title>
+
+<link rel="stylesheet" href="style.css?v=1">
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+
+body{
+
+margin:0;
+
+padding:25px;
+
+min-height:100vh;
+
+font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
+
+background:
+
+radial-gradient(
+circle at top,
+#fff9e9,
+#ead8b5 45%,
+#d4b77c
+);
+
+color:#4b2e1f;
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-start;
+
+}
+
+
+/* قاب اصلی دفتر */
+
+.paper{
+
+width:100%;
+
+max-width:850px;
+
+margin-top:20px;
+
+padding:40px 34px;
+
+background:
+
+linear-gradient(
+135deg,
+#fffdf5,
+#f7e6c5
+);
+
+
+border-radius:34px;
+
+
+border:
+
+2px solid #d5b273;
+
+
+box-shadow:
+
+0 20px 50px rgba(70,40,15,.22);
+
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+
+
+/* بافت و تزئین کاغذ */
+
+.paper::before{
+
+content:"📖  ✒️  🍂";
+
+position:absolute;
+
+top:18px;
+
+left:25px;
+
+font-size:28px;
+
+opacity:.35;
+
+}
+
+
+
+.paper::after{
+
+content:"🍃  ✨  ";
+
+position:absolute;
+
+bottom:18px;
+
+right:25px;
+
+font-size:24px;
+
+opacity:.4;
+
+}
+
+
+
+/* عنوان */
+
+h1{
+
+text-align:center;
+
+color:#68401f;
+
+font-size:2rem;
+
+margin:15px 0 35px;
+
+text-shadow:
+
+0 3px 10px rgba(100,60,20,.15);
+
+}
+
+
+
+/* مقدمه */
+
+.intro{
+
+font-size:1.08rem;
+
+line-height:2.3;
+
+text-align:center;
+
+padding:0 15px;
+
+margin-bottom:38px;
+
+color:#604535;
+
+}
+
+
+
+/* بخش‌های دفتر */
+
+.chapter{
+
+background:
+
+rgba(255,255,255,.65);
+
+
+border-radius:24px;
+
+padding:25px;
+
+margin-bottom:26px;
+
+
+border-right:
+
+6px solid #c49a5a;
+
+
+box-shadow:
+
+0 8px 20px rgba(80,50,20,.09);
+
+
+transition:.3s ease;
+
+}
+
+
+
+.chapter:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+
+0 14px 30px rgba(80,50,20,.15);
+
+}
+
+
+
+/* عنوان فصل */
+
+.chapter h2{
+
+margin:0;
+
+font-size:1.3rem;
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+color:#5b3923;
+
+}
+
+
+
+.chapter h2::after{
+
+content:"";
+
+display:block;
+
+width:70px;
+
+height:3px;
+
+background:#d6b77a;
+
+border-radius:10px;
+
+margin-right:10px;
+
+}
+
+
+
+/* متن */
+
+.chapter p{
+
+line-height:2.2;
+
+font-size:1rem;
+
+margin-top:20px;
+
+color:#4f392c;
+
+letter-spacing:.2px;
+
+word-spacing:2px;
+
+}
+
+
+
+/* رنگ‌بندی فصل‌ها */
+
+
+.writer{
+
+border-right-color:#8b7bb8;
+
+}
+
+
+.writer h2{
+
+color:#6d5cae;
+
+}
+
+
+
+.reader{
+
+border-right-color:#8a9a5b;
+
+}
+
+
+.reader h2{
+
+color:#718355;
+
+}
+
+
+
+.game{
+
+border-right-color:#6fa8dc;
+
+}
+
+
+.game h2{
+
+color:#3d78b5;
+
+}
+
+
+
+.simple{
+
+border-right-color:#d4a017;
+
+}
+
+
+.simple h2{
+
+color:#b8860b;
+
+}
+
+
+
+.income{
+
+border-right-color:#b87333;
+
+}
+
+
+.income h2{
+
+color:#9a5b25;
+
+}
+
+
+
+.goal{
+
+border-right-color:#9b59b6;
+
+}
+
+
+.goal h2{
+
+color:#7d3c98;
+
+}
+
+
+
+/* پایان */
+
+.end{
+
+text-align:center;
+
+margin-top:38px;
+
+font-size:1.15rem;
+
+font-weight:bold;
+
+color:#704214;
+
+}
+
+
+
+/* دکمه بازگشت */
+
+.back{
+
+display:block;
+
+width:max-content;
+
+margin:30px auto 0;
+
+
+background:
+
+linear-gradient(
+135deg,
+#8b5e34,
+#5d3a1a
+);
+
+
+color:white;
+
+text-decoration:none;
+
+padding:13px 34px;
+
+border-radius:35px;
+
+
+font-size:.95rem;
+
+transition:.3s;
+
+}
+
+
+
+.back:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+
+0 10px 22px rgba(80,40,10,.25);
+
+}
+
+
+
+/* موبایل */
+
+@media(max-width:600px){
+
+
+body{
+
+padding:12px;
+
+}
+
+
+
+.paper{
+
+padding:28px 18px;
+
+border-radius:25px;
+
+}
+
+
+
+h1{
+
+font-size:1.5rem;
+
+}
+
+
+
+.intro{
+
+font-size:.95rem;
+
+line-height:2;
+
+}
+
+
+
+.chapter{
+
+padding:18px;
+
+}
+
+
+
+.chapter h2{
+
+font-size:1.1rem;
+
+}
+
+
+
+.chapter p{
+
+font-size:.9rem;
+
+line-height:2;
+
+}
+
+
+
+}
+
+/* رنگ مخصوص این صفحه برای دکمه‌ی دارک‌مود (بقیه‌ی استایل‌ها مشترکه) */
+#dark-mode-toggle{background:#5b3923;}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ===== پالت دفترچه: جوهر / کاغذ / طلا ===== */
+:root{--ink:#2a1560;--gold:#c99a3e;--pp:#fbf6e9;--cd:#fffdf7;--straw:#f1e2bd;--hand:'Aref Ruqaa','Vazirmatn',serif}
+html.nb-dark{--bg:#1c130d;--text:#2a1560;--card-bg:#f3e8cc;--card-border:#d8c9a0;--pp:#eadbb9;--cd:#f3e8cc;--straw:#e0cc9c}
+html body{background:radial-gradient(circle at 50% 40%,#f5f3ff,#e0e7ff 45%,#c7d2fe)!important;color:var(--ink)}
+html.nb-dark body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 30%,#2a1d15,#120c09 75%)!important}
+html.nb-dark body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 65% 60% at 80% 6%,rgba(255,184,92,.28),transparent 70%)}
+html body #dark-mode-toggle{background:var(--ink)!important;border:1.5px dashed #e3c26d!important;color:#e3c26d}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--gold)!important;outline-offset:2px}
+.search-highlight{outline-color:var(--gold)!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--acc:#c0587f;--accd:#9b3f64}
+html body .paper{background:repeating-linear-gradient(transparent 0 35px,rgba(90,70,160,.10) 35px 36px),var(--pp)!important;border:0;border-radius:8px 4px 4px 8px;box-shadow:3px 4px 0 #e9dfc6,0 18px 40px rgba(60,40,10,.25)}
+html body .paper::before{content:'';opacity:1;top:0;bottom:0;left:auto;right:46px;width:1px;font-size:0;background:rgba(192,88,127,.42)}
+html body .paper::after{content:'';opacity:1;top:-6px;bottom:auto;left:50%;right:auto;width:90px;height:22px;margin-left:-45px;background:rgba(227,194,109,.55);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+html body h1,html body .chapter h2{font-family:var(--hand);color:var(--ink);text-shadow:none}
+html body .intro,html body .chapter p,html body .end{color:#3d2f55}
+html body .chapter{background:var(--cd);border:1px solid #e3d8bd;border-right-width:5px;border-radius:6px;box-shadow:2px 3px 0 #e9dfc6,0 8px 18px rgba(60,40,10,.10)}
+html body .chapter.writer{border-right-color:#c0587f}html body .chapter.reader{border-right-color:#4a7bb5}html body .chapter.game{border-right-color:#7d8a45}
+html body .chapter.simple,html body .chapter.income,html body .chapter.goal{border-right-color:var(--gold)}
+html body .chapter h2::after{background:var(--gold);opacity:.6}
+html body .back{background:var(--ink);color:#f3dc93;border:1.5px dashed #e3c26d}
+html.nb-dark body .chapter p,html.nb-dark body .intro,html.nb-dark body h1,html.nb-dark body .chapter h2,html.nb-dark body .end{color:var(--ink)}
+</style>
+<style id="nb-night">
+/* ===== nb-night v2 ===== */
+html.nb-dark{color-scheme:dark;--ink:#eadfc6;--pp:#241e17;--cd:#2c251d;--straw:#4d3f22}
+html.nb-dark body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 30%,#1d1510,#0c0806 78%)!important}
+html.nb-dark body::after{background:radial-gradient(ellipse 65% 60% at 80% 6%,rgba(255,170,80,.09),transparent 70%)!important}
+html.nb-dark body #dark-mode-toggle{background:#2b2118!important;border:1.5px dashed #a87b3c!important;color:#e3c26d!important}
+html.nb-dark body .paper{background:repeating-linear-gradient(transparent 0 35px,rgba(227,194,109,.06) 35px 36px),#241e17!important;box-shadow:3px 4px 0 #1a1510,0 18px 40px rgba(0,0,0,.6)}
+html.nb-dark body .chapter{background:#2c251d;border-color:#4a3e30;box-shadow:2px 3px 0 #1a1510,0 8px 18px rgba(0,0,0,.4)}
+html.nb-dark body .chapter p,html.nb-dark body .intro,html.nb-dark body .end{color:#d3c6aa}
+html.nb-dark body h1,html.nb-dark body .chapter h2{color:#f0e4c9}
+html.nb-dark body .back{background:#3a2c1d;color:#f3dc93;border-color:#a87b3c}
+html.nb-dark body strong,html.nb-dark body b{color:#f3e3b4}
+</style>
+<style id="nb-day">
+/* ===== nb-day v2 ===== */
+html:not(.nb-dark) body{background:radial-gradient(circle at 20% 10%,#fbdde6,transparent 55%),radial-gradient(circle at 85% 90%,#d6e4f8,transparent 55%),#f3e4ee!important}
+html:not(.nb-dark) body .paper{background:repeating-linear-gradient(transparent 0 35px,rgba(150,90,120,.12) 35px 36px),#fbe6df!important;box-shadow:3px 4px 0 #efc9c8,0 18px 40px rgba(120,60,70,.22)}
+html:not(.nb-dark) body .chapter{background:#fbefdc;border-color:#ecd9bd;box-shadow:2px 3px 0 #efdcc3,0 8px 18px rgba(120,80,40,.10)}
+html:not(.nb-dark) body .chapter.writer{background:#fcdfe8;border-color:#f0bccd;border-right-color:#c0587f}
+html:not(.nb-dark) body .chapter.reader{background:#dbe8f8;border-color:#b9d0ee;border-right-color:#4a7bb5}
+html:not(.nb-dark) body .chapter.game{background:#e3eecf;border-color:#c9dba6;border-right-color:#7d8a45}
+html:not(.nb-dark) body .chapter.simple,html:not(.nb-dark) body .chapter.income,html:not(.nb-dark) body .chapter.goal{background:#fbecb9;border-color:#ecd48a}
+</style>
+<style id="nb-pastel3">
+/* سه کارت هم‌رنگ: هر کدام یک پاستل جدا */
+html:not(.nb-dark) body .chapter.goal{background:#e6dcf8;border-color:#cdbcee;border-right-color:#9d85d6}
+html:not(.nb-dark) body .chapter.simple{background:#fddcc8;border-color:#f3bfa0;border-right-color:#e08a4b}
+html:not(.nb-dark) body .chapter.income{background:#d3efec;border-color:#a9dbd6;border-right-color:#3f9c97}
+html.nb-dark body .chapter.goal{border-right-color:#9d85d6}
+html.nb-dark body .chapter.simple{border-right-color:#e08a4b}
+html.nb-dark body .chapter.income{border-right-color:#4fb3ad}
+</style>
+</head>
+
+
+<body>
+
+<script>
+/* ======================================================
+   کدهای مشترک بین صفحات سایت «دفترچه من»
+   (قبلاً این توابع توی چند فایل جدا کپی شده بودن)
+   ====================================================== */
+
+/* ---------- حالت شب/روز ---------- */
+function toggleDarkMode() {
+    const isDark = document.documentElement.classList.toggle('nb-dark');
+    localStorage.setItem('nb-dark-mode', isDark ? '1' : '0');
+    const btn = document.getElementById('dark-mode-toggle');
+    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('dark-mode-toggle');
+    if (btn) {
+        btn.textContent = document.documentElement.classList.contains('nb-dark') ? '☀️' : '🌙';
+    }
+});
+
+/* ---------- منوی کشویی هدر در موبایل ---------- */
+function toggleMobileMenu() {
+    const menu = document.getElementById('headerBtns');
+    if (menu) menu.classList.toggle('open');
+}
+
+/* ======================================================
+   رفع مشکل اسکرول با کیبورد (Windows/دسکتاپ)
+   وقتی روی دکمه‌ای کلیک می‌شه، فوکوس روش می‌مونه. اگه اون دکمه
+   داخل یه container باشه که فقط افقی اسکرول می‌شه (مثل nav)،
+   مرورگر با زدن Page Up/Down یا کلیدهای جهت‌دار سعی می‌کنه همون
+   container رو اسکرول کنه (که عمودی جایی برای اسکرول نداره) و
+   دیگه به صفحه‌ی اصلی نمی‌رسه؛ در نتیجه اسکرول کیبورد قفل می‌شه.
+   راه‌حل: بعد از هر کلیک روی دکمه/لینک، فوکوس رو آزاد می‌کنیم تا
+   کیبورد دوباره کل صفحه رو اسکرول کنه. (فوکوس با تب کیبورد دست‌نخورده
+   می‌مونه چون این فقط بعد از «کلیک» اجرا می‌شه.)
+   ====================================================== */
+document.addEventListener('click', (e) => {
+    const el = e.target.closest('button, a');
+    if (el) requestAnimationFrame(() => el.blur());
+});
+
+/* ======================================================
+   مودال سفارشی به‌جای prompt/confirm بومی مرورگر
+   توی حالت standalone (نصب‌شده روی صفحه‌ی اصلی موبایل) این
+   دیالوگ‌های بومی خیلی وقت‌ها نمایش داده نمی‌شن؛ این نسخه با
+   HTML/CSS خودمون همه‌جا یکسان کار می‌کنه.
+   ====================================================== */
+function nbBuildModal({ message, withInput, defaultValue, danger }) {
+    return new Promise((resolve) => {
+        const prevFocus = document.activeElement;
+        const overlay = document.createElement('div');
+        overlay.className = 'nb-modal-overlay';
+
+        const box = document.createElement('div');
+        box.className = 'nb-modal-box';
+
+        const msg = document.createElement('div');
+        msg.className = 'nb-modal-message';
+        msg.textContent = message;
+        box.appendChild(msg);
+
+        let input = null;
+        if (withInput) {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'nb-modal-input';
+            input.value = defaultValue || '';
+            box.appendChild(input);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'nb-modal-actions';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'nb-modal-btn nb-modal-btn-cancel';
+        cancelBtn.textContent = 'انصراف';
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'nb-modal-btn ' + (danger ? 'nb-modal-btn-danger' : 'nb-modal-btn-ok');
+        okBtn.textContent = danger ? 'حذف کن' : 'تأیید';
+
+        actions.appendChild(cancelBtn);
+        actions.appendChild(okBtn);
+        box.appendChild(actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+
+        function close(result) {
+            overlay.remove();
+            document.removeEventListener('keydown', onKeydown);
+            if (prevFocus && prevFocus.focus) prevFocus.focus();
+            resolve(result);
+        }
+
+        function onKeydown(ev) {
+            if (ev.key === 'Escape') { ev.preventDefault(); close(withInput ? null : false); }
+            if (ev.key === 'Enter') { ev.preventDefault(); okBtn.click(); }
+        }
+
+        cancelBtn.addEventListener('click', () => close(withInput ? null : false));
+        okBtn.addEventListener('click', () => close(withInput ? (input.value.trim() || null) : true));
+        overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(withInput ? null : false); });
+        document.addEventListener('keydown', onKeydown);
+
+        (input || okBtn).focus();
+        if (input) input.select();
+    });
+}
+
+function nbPrompt(message, defaultValue) {
+    return nbBuildModal({ message, withInput: true, defaultValue });
+}
+
+function nbConfirm(message, danger) {
+    return nbBuildModal({ message, withInput: false, danger });
+}
+
+/* ======================================================
+   ذخیره‌سازی با ظرفیت بالا (IndexedDB)
+   localStorage معمولاً فقط ۵-۱۰ مگابایت جا داره. برای اینکه
+   کاربرهایی که متن زیاد می‌نویسن به این سقف نخورن، داده‌ی
+   هر پروژه رو توی IndexedDB نگه می‌داریم (ظرفیتش خیلی بیشتره)
+   و فقط اطلاعات کوچیک (لیست پروژه‌ها و پروژه‌ی فعال) توی
+   localStorage می‌مونه چون سریع و همزمانه.
+   ====================================================== */
+const NB_IDB_NAME = 'nb-storage';
+const NB_IDB_STORE = 'projectData';
+let _nbIdbPromise = null;
+
+function nbIdbOpen() {
+    if (_nbIdbPromise) return _nbIdbPromise;
+    _nbIdbPromise = new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) { reject(new Error('IndexedDB not supported')); return; }
+        const req = indexedDB.open(NB_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(NB_IDB_STORE)) {
+                req.result.createObjectStore(NB_IDB_STORE);
+            }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+    return _nbIdbPromise;
+}
+
+async function nbIdbGet(key) {
+    try {
+        const db = await nbIdbOpen();
+        return await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readonly');
+            const req = tx.objectStore(NB_IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+            req.onerror = () => reject(req.error);
+        });
+    } catch (e) { return null; }
+}
+
+async function nbIdbSet(key, value) {
+    try {
+        const db = await nbIdbOpen();
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readwrite');
+            tx.objectStore(NB_IDB_STORE).put(value, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+        return true;
+    } catch (e) { return false; }
+}
+
+async function nbIdbDelete(key) {
+    try {
+        const db = await nbIdbOpen();
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readwrite');
+            tx.objectStore(NB_IDB_STORE).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+        return true;
+    } catch (e) { return false; }
+}
+
+/* ======================================================
+   سیستم چند پروژه‌ای (دفترچه نویسندگی و دفترچه کتاب‌خوان)
+   قبلاً این منطق توی دو فایل جدا و تقریباً عین هم کپی شده بود؛
+   حالا یک نسخه‌ی مشترک با تنظیمات جدا برای هر صفحه.
+   ====================================================== */
+function createProjectManager(cfg) {
+    const NS = cfg.ns;
+    const PROJECTS_KEY = `${NS}-projects`;
+    const ACTIVE_KEY = `${NS}-active-project`;
+    const MIGRATED_FLAG = `${NS}-idb-migrated`;
+    const projDataKey = (id) => `${NS}-proj-${id}`;
+
+    function getProjects() {
+        try { return JSON.parse(localStorage.getItem(PROJECTS_KEY)) || []; }
+        catch (e) { return []; }
+    }
+    function saveProjects(list) { localStorage.setItem(PROJECTS_KEY, JSON.stringify(list)); }
+    function getActiveId() { return localStorage.getItem(ACTIVE_KEY); }
+    function setActiveId(id) { localStorage.setItem(ACTIVE_KEY, id); }
+    function uid() { return 'p' + Date.now() + Math.floor(Math.random() * 1000); }
+
+    async function getProjectData(id) {
+        const fromIdb = await nbIdbGet(projDataKey(id));
+        if (fromIdb) return fromIdb;
+        try {
+            const legacy = JSON.parse(localStorage.getItem(projDataKey(id)) || 'null');
+            return legacy || {};
+        } catch (e) { return {}; }
+    }
+
+    async function setProjectData(id, data) {
+        const ok = await nbIdbSet(projDataKey(id), data);
+        if (ok) {
+            localStorage.removeItem(projDataKey(id));
+        } else {
+            try {
+                localStorage.setItem(projDataKey(id), JSON.stringify(data));
+            } catch (e) {
+                alert('حافظه‌ی مرورگر پر شده. لطفاً یکی از پروژه‌های قدیمی رو حذف کن تا بشه ادامه داد.');
+            }
+        }
+    }
+
+    async function deleteProjectData(id) {
+        await nbIdbDelete(projDataKey(id));
+        localStorage.removeItem(projDataKey(id));
+    }
+
+    async function migrateAndInit() {
+        let projects = getProjects();
+        if (projects.length === 0) {
+            const legacyData = {};
+            let hasLegacy = false;
+            document.querySelectorAll('textarea').forEach(t => {
+                const v = localStorage.getItem(t.id);
+                if (v) { hasLegacy = true; legacyData[t.id] = v; }
+            });
+            const id = uid();
+            projects = [{ id, name: hasLegacy ? cfg.legacyName : cfg.firstItemName }];
+            saveProjects(projects);
+            setActiveId(id);
+            await setProjectData(id, legacyData);
+        } else if (!localStorage.getItem(MIGRATED_FLAG)) {
+            // انتقال یک‌باره‌ی داده‌های قدیمی از localStorage به IndexedDB
+            for (const p of projects) {
+                const raw = localStorage.getItem(projDataKey(p.id));
+                if (raw) {
+                    try {
+                        await nbIdbSet(projDataKey(p.id), JSON.parse(raw));
+                        localStorage.removeItem(projDataKey(p.id));
+                    } catch (e) { /* اگه خطا داد، نسخه‌ی قدیمی دست‌نخورده می‌مونه */ }
+                }
+            }
+        }
+        localStorage.setItem(MIGRATED_FLAG, '1');
+        if (!getActiveId() || !projects.find(p => p.id === getActiveId())) {
+            setActiveId(projects[0].id);
+        }
+    }
+
+    function renderProjectSelector() {
+        const select = document.getElementById('project-select');
+        const projects = getProjects();
+        const activeId = getActiveId();
+        select.innerHTML = '';
+        projects.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.name;
+            if (p.id === activeId) opt.selected = true;
+            select.appendChild(opt);
+        });
+    }
+
+    async function loadActiveProjectIntoForm() {
+        const id = getActiveId();
+        const data = await getProjectData(id);
+        document.querySelectorAll('textarea').forEach(t => {
+            t.value = data[t.id] || '';
+        });
+    }
+
+    async function switchProject(id) {
+        setActiveId(id);
+        await loadActiveProjectIntoForm();
+    }
+
+    async function createNewProject() {
+        // به‌جای window.prompt (که توی PWA نصب‌شده روی موبایل/iOS
+        // خیلی وقت‌ها اصلاً نمایش داده نمی‌شه) از مودال خودمون استفاده می‌کنیم
+        const name = await nbPrompt(cfg.newPromptText, cfg.newPromptDefault);
+        if (!name) return;
+        const id = uid();
+        const projects = getProjects();
+        projects.push({ id, name });
+        saveProjects(projects);
+        await setProjectData(id, {});
+        setActiveId(id);
+        renderProjectSelector();
+        await loadActiveProjectIntoForm();
+    }
+
+    async function renameCurrentProject() {
+        const id = getActiveId();
+        const projects = getProjects();
+        const proj = projects.find(p => p.id === id);
+        if (!proj) return;
+        const name = await nbPrompt(cfg.renamePromptText, proj.name);
+        if (!name) return;
+        proj.name = name;
+        saveProjects(projects);
+        renderProjectSelector();
+    }
+
+    async function deleteCurrentProject() {
+        const projects = getProjects();
+        if (projects.length <= 1) {
+            await nbConfirm(cfg.minItemsAlert);
+            return;
+        }
+        const id = getActiveId();
+        const proj = projects.find(p => p.id === id);
+        const ok = await nbConfirm(cfg.deleteConfirm(proj.name), true);
+        if (!ok) return;
+
+        await deleteProjectData(id);
+        const remaining = projects.filter(p => p.id !== id);
+        saveProjects(remaining);
+        setActiveId(remaining[0].id);
+        renderProjectSelector();
+        await loadActiveProjectIntoForm();
+    }
+
+    async function saveActiveProjectField(textarea) {
+        const id = getActiveId();
+        const data = await getProjectData(id);
+        data[textarea.id] = textarea.value;
+        await setProjectData(id, data);
+    }
+
+    return {
+        getProjects, getActiveId, setActiveId,
+        migrateAndInit, renderProjectSelector, loadActiveProjectIntoForm,
+        switchProject, createNewProject, renameCurrentProject, deleteCurrentProject,
+        saveActiveProjectField
+    };
+}
+</script>
+
+<div class="paper">
+
+
+<h1>
+✨ هدف و داستان این ابزار
+</h1>
+
+
+
+<div class="intro">
+
+یک ایده، یک احساس یا یک لحظه‌ی الهام نیاز دارد جایی برای ماندن داشته باشد؛
+
+این مجموعه برای همین لحظه‌ها ساخته شده است.
+
+</div>
+
+
+
+
+
+<div class="chapter writer">
+
+
+<h2>
+📖 چرا این ابزار خلق شد؟
+</h2>
+
+
+
+<p>
+
+گاهی یک نویسنده فقط به جایی نیاز دارد که ایده‌ها، شخصیت‌ها و مسیر داستانش را مرتب کند؛
+
+و گاهی یک خواننده بعد از تمام کردن یک کتاب نیاز دارد احساسات، برداشت‌ها و تجربه‌ای را که از آن کتاب داشته ثبت کند.
+
+
+<br><br>
+
+
+این مجموعه برای همین لحظه‌ها ساخته شده است؛
+
+یک همراه ساده، سریع و همیشه آماده برای نظم دادن به فکرها و نگه داشتن لحظه‌های مهم.
+
+
+<br><br>
+
+
+دفترچه نویسندگی کمک می‌کند نویسنده پیش از شروع یا در مسیر نوشتن، جهان داستان، شخصیت‌ها و برنامه‌ی ذهنی خود را ثبت کند.
+
+در پایان هم می‌تواند یک فایل PDF از مسیر داستانش داشته باشد؛
+
+مثل یک نقشه راه که همیشه می‌تواند به آن برگردد.
+
+
+<br><br>
+
+
+PDF فقط یک فایل ذخیره‌شده نیست؛
+
+یک آرشیو از مسیر شکل‌گیری داستان است.
+
+یادگاری از زمانی که یک ایده کوچک شروع شد و کم‌کم تبدیل به یک جهان داستانی شد.
+
+
+<br><br>
+
+
+دفترچه کتاب‌خوان برای ثبت حس و تجربه‌ی خواندن ساخته شده است؛
+
+جایی برای نوشتن اینکه یک کتاب چه احساسی ایجاد کرده، چه چیزی در ذهن مانده و چرا آن کتاب ارزش به یاد سپردن داشته است.
+
+
+<br><br>
+
+
+در کنار این دو بخش، یک بازی ساده‌ی کتاب‌محور هم قرار گرفته؛
+
+تجربه‌ای کوتاه برای زمانی که ذهن شلوغ است و کاربر چند دقیقه فاصله می‌خواهد تا دوباره با آرامش به نوشتن یا مطالعه برگردد.
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="chapter simple">
+
+
+<h2>
+✨ چرا ثبت‌نام ندارد؟
+</h2>
+
+
+
+<p>
+
+
+هدف این مجموعه ساخت یک ابزار پیچیده و سنگین نیست؛
+
+بلکه ساخت یک دستیار کوچک است که بدون مراحل اضافی، در لحظه‌ای که جرقه‌ی یک ایده یا احساس یک کتاب تازه وجود دارد، سریع در دسترس باشد.
+
+
+<br><br>
+
+
+ثبت‌نام در این ابزار وجود ندارد، چون گاهی الهام یا یک حس مهم منتظر ساخت حساب کاربری نمی‌ماند.
+
+
+<br><br>
+
+
+وقتی یک نویسنده ناگهان ایده‌ای پیدا می‌کند یا یک خواننده تازه کتابی را تمام کرده، مهم‌ترین چیز سرعت است.
+
+
+<br><br>
+
+
+کاربر باید بتواند وارد شود، بنویسد، ذخیره کند، PDF بگیرد و ادامه‌ی مسیرش را دنبال کند.
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="chapter income">
+
+
+<h2>
+🤝 نگاه من به درآمد و ارزش ابزار
+</h2>
+
+
+
+<p>
+
+
+این ابزار قرار نیست برای درآمدزایی، کمک‌رسانی خود را به یک سرویس پولی تبدیل کند.
+
+
+<br><br>
+
+
+یک دستیار باید در دسترس باشد؛
+
+به همین دلیل بخش‌های اصلی برای نویسنده‌ها و کتاب‌خوان‌ها رایگان باقی می‌مانند.
+
+
+<br><br>
+
+
+برای ساخت یک رابطه برد-برد، مسیر دیگری انتخاب شده است.
+
+
+<br><br>
+
+
+کسانی که دوست دارند فراتر از خودِ ابزار رایگان، منابع تکمیلی هم داشته باشند، می‌توانند فایل «مرجع کتاب‌های پیشنهادی» و فایل «آموزش گام‌به‌گام نویسندگی» را تهیه کنند.
+
+
+<br><br>
+
+
+فایل معرفی کتاب می‌تواند همراه مسیر بعد از خواندن باشد؛
+مرجعی برای کشف کتاب بعدی، با معرفی و خلاصه‌ی کتاب‌هایی از ژانرهای مختلف.
+
+
+<br><br>
+
+
+فایل آموزش نویسندگی می‌تواند همراه مسیر قبل از نوشتن باشد؛
+گام‌به‌گام یاد می‌دهد چطور جهان داستانی، شخصیت و روایت را درست بسازی و پیاده‌سازی کنی.
+
+
+</p>
+
+
+</div>
+<div class="chapter goal">
+
+
+<h2>
+🎯 هدف کلی پروژه
+</h2>
+
+
+
+<p>
+
+
+هدف این مجموعه ساخت یک فضای کوچک اما کاربردی برای آدم‌هایی است که با دنیای کتاب و نوشتن زندگی می‌کنند.
+
+
+<br><br>
+
+
+جایی برای ثبت فکرها، نگه داشتن احساسات و داشتن چند دقیقه آرامش.
+
+
+<br><br>
+
+
+این مجموعه قرار نیست یک نرم‌افزار بزرگ و پیچیده باشد؛
+
+یک همراه ساده است که همیشه آماده است، سریع باز می‌شود، کار خودش را انجام می‌دهد و بدون اینکه مزاحم زندگی کاربر شود، در لحظه‌های مهم کنارش حضور دارد.
+
+
+
+
+<br><br>
+
+<strong>💾 یک نکته‌ی مهم درباره‌ی نگهداری کارهایت:</strong>
+چون سرور ندارم، نوشته‌هایت روی خود مرورگرِ همین دستگاه ذخیره می‌شود و جای دیگری نگهداری نمی‌شود.
+برای همین دکمه‌ی «بک‌آپ» را گذاشتم و لازم است خودت مرتب از کارهایت بک‌آپ بگیری
+یا همیشه آخرین نسخه را به‌صورت PDF نزد خودت داشته باشی.
+پاک شدن اطلاعات مرورگر یا عوض کردن گوشی و کامپیوتر می‌تواند نوشته‌هایت را از بین ببرد،
+و من راهی برای برگرداندنش ندارم.
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="end">
+
+
+📚 یک دفتر کوچک برای فکرهای بزرگ
+
+
+</div>
+
+
+
+
+
+<a href="index.html" class="back">
+
+🏠 بازگشت به دفترچه‌ها
+
+</a>
+
+
+
+
+
+</div>
+
+
+
+
+
+<script src="extras.about.js?v=38"></script>
+<script src="a11y.js" defer></script>
+</body>
+
+
+</html>

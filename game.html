@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<script>if(localStorage.getItem('nb-dark-mode')==='1'){document.documentElement.classList.add('nb-dark');}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="canonical" href="https://fatemehamiri801.github.io/writer-notebook/game.html">
+<meta name="theme-color" content="#4c1d95">
+
+<meta name="description" content="جورچین کتاب‌ها؛ یک بازی کوتاه و آرام‌بخش کتاب‌محور برای چند دقیقه استراحت.">
+<meta property="og:title" content="جورچین کتاب‌ها">
+<meta property="og:description" content="یک بازی کوتاه کتاب‌محور، رایگان و بدون ثبت‌نام.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fatemehamiri801.github.io/writer-notebook/game.html">
+<meta property="og:image" content="https://fatemehamiri801.github.io/writer-notebook/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="دفترچه من"><meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<title>کتابخانه اسرارآمیز | بازی کتاب‌ها</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
+}
+html, body{
+
+-webkit-tap-highlight-color: transparent;
+
+}
+
+body{
+
+min-height:100dvh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-start;
+
+background:
+linear-gradient(
+135deg,
+#eee7dc,
+#c8e6c9
+);
+
+color:#3e2723;
+
+overflow-x:hidden;
+
+padding:10px;
+
+}
+
+
+/* کادر اصلی بازی */
+
+.game-container{
+
+-webkit-user-select:none;
+user-select:none;
+-webkit-touch-callout:none;
+
+width:100%;
+
+max-width:520px;
+
+overflow:hidden;
+
+background:
+linear-gradient(
+135deg,
+#fff8dc,
+#ffe082
+);
+
+border-radius:28px;
+
+padding:20px;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,.2);
+
+text-align:center;
+
+}
+
+
+
+/* عنوان */
+
+.title{
+
+font-size:clamp(22px,5vw,32px);
+
+color:#5d4037;
+
+margin-bottom:8px;
+
+}
+
+
+
+/* اطلاعات بالا */
+
+.info-panel{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:8px;
+
+margin-bottom:12px;
+
+}
+
+
+
+.info-box{
+
+background:
+linear-gradient(
+135deg,
+#fff3cd,
+#ffcc80
+);
+
+border-radius:16px;
+
+padding:9px 5px;
+
+font-size:13px;
+
+box-shadow:
+0 4px 10px rgba(0,0,0,.1);
+
+}
+
+
+
+.info-box span{
+
+display:block;
+
+font-size:20px;
+
+font-weight:bold;
+
+margin-top:4px;
+
+}
+
+
+
+/* پنل کتابخانه */
+
+.library-panel{
+
+background:
+rgba(255,255,255,.55);
+
+border-radius:18px;
+
+padding:12px;
+
+margin-bottom:12px;
+
+font-size:14px;
+
+box-shadow:
+0 5px 15px rgba(0,0,0,.08);
+
+}
+
+
+
+.library-panel strong{
+
+color:#6d4c41;
+
+}
+
+
+
+/* دکمه شروع */
+
+.start-btn{
+
+border:none;
+
+background:
+linear-gradient(
+135deg,
+#8d6e63,
+#4e342e
+);
+
+color:white;
+
+padding:12px 35px;
+
+border-radius:30px;
+
+font-size:16px;
+
+cursor:pointer;
+
+margin-bottom:10px;
+
+transition:.3s;
+
+}
+
+
+
+/* پیام */
+
+#message{
+
+min-height:25px;
+
+margin:8px 0;
+
+font-weight:bold;
+
+color:#6d4c41;
+
+}
+
+/* صفحه بازی */
+#board{
+
+width:100%;
+
+max-width:100%;
+
+aspect-ratio:1 / 1;
+
+margin:10px auto;
+
+display:grid;
+
+grid-template-columns:repeat(8,1fr);
+
+gap:3px;
+
+padding:5px;
+
+cursor:pointer;
+
+user-select:none;
+
+-webkit-user-select:none;
+
+-webkit-touch-callout:none;
+
+touch-action:none;
+
+overflow:hidden;
+
+-webkit-tap-highlight-color:transparent;
+
+}
+
+/* =========================
+   کتاب‌ها / خانه‌های بازی
+========================= */
+
+.cell{
+
+min-width:0;
+min-height:0;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+overflow:hidden;
+
+
+/* سایز کتاب */
+
+font-size:clamp(20px,7vw,34px);
+
+line-height:1;
+
+
+/* قاب شیشه‌ای */
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.85),
+rgba(255,255,255,.35)
+);
+
+
+border:
+
+2px solid rgba(255,255,255,.9);
+
+
+border-radius:12px;
+
+
+box-shadow:
+
+0 4px 12px rgba(0,0,0,.12),
+
+inset 0 0 8px rgba(255,255,255,.8);
+
+
+
+transition:
+
+transform .25s ease,
+box-shadow .25s ease,
+background .25s ease,
+filter .25s ease;
+
+
+
+-webkit-tap-highlight-color:transparent;
+
+-webkit-touch-callout:none;
+
+-webkit-user-select:none;
+
+user-select:none;
+
+}
+
+
+
+.cell:hover{
+
+
+transform:scale(1.06);
+
+
+box-shadow:
+
+0 8px 18px rgba(0,0,0,.18);
+
+
+}
+
+
+
+/* =========================
+   کتاب انتخاب شده
+========================= */
+
+
+.cell.selected{
+
+
+transform:scale(1.15);
+
+
+background:
+
+linear-gradient(
+135deg,
+#fff176,
+#ffb300
+);
+
+
+
+border-color:#fff8e1;
+
+
+box-shadow:
+
+0 0 15px #ffc107,
+
+0 0 35px #ff9800,
+
+0 0 60px #ffd54f;
+
+
+
+animation:selectedGlow .8s infinite alternate;
+
+
+z-index:10;
+
+
+}
+
+
+
+
+@keyframes selectedGlow{
+
+
+from{
+
+filter:brightness(1);
+
+}
+
+
+to{
+
+filter:brightness(1.35);
+
+}
+
+
+}
+
+
+
+
+
+/* =========================
+   حذف کتاب
+========================= */
+
+
+.cell.removing{
+
+
+animation:
+
+bookRemove .4s forwards;
+
+
+}
+
+
+
+
+@keyframes bookRemove{
+
+
+0%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+50%{
+
+transform:
+
+scale(1.35)
+
+rotate(15deg);
+
+
+opacity:.5;
+
+}
+
+
+100%{
+
+transform:scale(0);
+
+
+opacity:0;
+
+}
+
+
+}
+
+
+
+
+
+/* =========================
+   کتاب‌های ویژه
+========================= */
+
+
+.cell.special{
+
+
+font-size:clamp(22px,7vw,36px);
+
+
+font-weight:bold;
+
+
+}
+
+
+
+
+.cell.gold-book{
+
+
+background:
+
+linear-gradient(
+135deg,
+#fff176,
+#ffb300
+);
+
+
+
+border:
+
+2px solid #ffe082;
+
+
+
+box-shadow:
+
+0 0 15px #ffc107,
+
+0 0 30px rgba(255,193,7,.7);
+
+
+}
+
+
+
+
+
+.cell.magic-book{
+
+
+background:
+
+linear-gradient(
+135deg,
+#ce93d8,
+#7b1fa2
+);
+
+
+
+border:
+
+2px solid #e1bee7;
+
+
+
+box-shadow:
+
+0 0 18px #9c27b0,
+
+0 0 35px rgba(156,39,176,.6);
+
+
+}
+
+
+
+
+
+.cell.time-book{
+
+
+background:
+
+linear-gradient(
+135deg,
+#80deea,
+#0288d1
+);
+
+
+
+border:
+
+2px solid #b2ebf2;
+
+
+
+box-shadow:
+
+0 0 18px #03a9f4,
+
+0 0 35px rgba(3,169,244,.6);
+
+
+}
+
+
+
+
+
+/* =========================
+   دکمه کتابخانه
+========================= */
+
+
+.library-btn{
+
+
+margin-top:10px;
+
+
+border:none;
+
+
+background:#795548;
+
+
+color:white;
+
+
+padding:10px 22px;
+
+
+border-radius:22px;
+
+
+cursor:pointer;
+
+
+font-size:14px;
+
+
+transition:.25s;
+
+
+}
+
+
+
+.library-btn:hover{
+
+
+transform:translateY(-2px);
+
+
+box-shadow:
+
+0 5px 12px rgba(0,0,0,.2);
+
+
+}
+
+
+
+
+
+/* =========================
+   راهنما
+========================= */
+
+
+.help-box{
+
+
+margin-top:12px;
+
+
+}
+
+
+
+
+.cell.hint{
+
+
+animation:
+
+hintGlow .9s infinite alternate;
+
+
+position:relative;
+
+
+z-index:5;
+
+
+}
+
+
+
+
+
+@keyframes hintGlow{
+
+
+from{
+
+
+transform:scale(1);
+
+
+box-shadow:
+
+0 0 8px #fff176;
+
+
+}
+
+
+
+to{
+
+
+transform:scale(1.12);
+
+
+box-shadow:
+
+0 0 25px #ffc107,
+
+0 0 45px #ff9800;
+
+
+}
+
+
+}
+
+
+
+
+
+/* =========================
+   مجموعه کتاب‌ها
+========================= */
+
+
+.collection{
+
+
+display:flex;
+
+
+justify-content:center;
+
+
+gap:10px;
+
+
+margin-top:14px;
+
+
+}
+
+
+
+
+.book-item{
+
+
+width:42px;
+
+
+height:42px;
+
+
+display:flex;
+
+
+align-items:center;
+
+
+justify-content:center;
+
+
+border-radius:12px;
+
+
+background:
+
+linear-gradient(
+145deg,
+#eeeeee,
+#dddddd
+);
+
+
+
+font-size:23px;
+
+
+opacity:.45;
+
+
+border:
+
+2px solid rgba(255,255,255,.7);
+
+
+}
+
+
+
+
+.book-item.unlocked{
+
+
+opacity:1;
+
+
+background:
+
+linear-gradient(
+135deg,
+#fff176,
+#ffb300
+);
+
+
+
+box-shadow:
+
+0 0 12px #ffc107;
+
+
+}
+
+
+
+
+
+/* =========================
+   موبایل
+========================= */
+
+
+@media(max-width:500px){
+
+
+
+body{
+
+
+padding:5px;
+
+
+overflow-x:hidden;
+
+
+}
+
+
+
+
+
+.game-container{
+
+
+width:100%;
+
+
+max-width:100%;
+
+
+padding:12px;
+
+
+border-radius:22px;
+
+
+overflow:hidden;
+
+
+}
+
+
+
+
+
+.title{
+
+
+font-size:24px;
+margin-top:16px; /* فاصله‌ی امن از دکمه‌ی شناور دارک‌مود */
+
+
+}
+
+
+
+
+
+.info-panel{
+
+
+gap:5px;
+
+
+}
+
+
+
+
+
+.info-box{
+
+
+font-size:12px;
+
+
+padding:8px 3px;
+
+
+}
+
+
+
+
+
+.info-box span{
+
+
+font-size:18px;
+
+
+}
+
+
+
+
+
+#board{
+
+
+width:100%;
+
+
+max-width:100%;
+
+
+aspect-ratio:1 / 1;
+
+
+gap:5px;
+
+
+padding:5px;
+
+
+}
+
+
+
+
+
+.cell{
+
+
+width:100%;
+
+
+height:100%;
+
+
+min-width:0;
+
+
+min-height:0;
+
+
+font-size:
+
+clamp(18px,8vw,30px);
+
+
+
+border-radius:10px;
+
+
+}
+
+
+
+
+
+.start-btn{
+
+
+padding:10px 25px;
+
+
+}
+
+
+
+
+
+.library-btn{
+
+
+padding:9px 18px;
+
+
+font-size:13px;
+
+
+}
+
+
+
+}
+</style>
+<link rel="stylesheet" href="style.css?v=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ===== پالت دفترچه: جوهر / کاغذ / طلا ===== */
+:root{--ink:#2a1560;--gold:#c99a3e;--pp:#fbf6e9;--cd:#fffdf7;--straw:#f1e2bd;--hand:'Aref Ruqaa','Vazirmatn',serif}
+html.nb-dark{--bg:#1c130d;--text:#2a1560;--card-bg:#f3e8cc;--card-border:#d8c9a0;--pp:#eadbb9;--cd:#f3e8cc;--straw:#e0cc9c}
+html body{background:radial-gradient(circle at 50% 40%,#f5f3ff,#e0e7ff 45%,#c7d2fe)!important;color:var(--ink)}
+html.nb-dark body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 30%,#2a1d15,#120c09 75%)!important}
+html.nb-dark body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 65% 60% at 80% 6%,rgba(255,184,92,.28),transparent 70%)}
+html body #dark-mode-toggle{background:var(--ink)!important;border:1.5px dashed #e3c26d!important;color:#e3c26d}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--gold)!important;outline-offset:2px}
+.search-highlight{outline-color:var(--gold)!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--acc:#7d8a45;--accd:#5f6b2f;--t1:#e8edd2;--t2:#dde5c0;--t3:#f1f4e3;--ml:rgba(125,138,69,.42)}
+html body .game-container{position:relative;background:repeating-linear-gradient(transparent 0 31px,rgba(90,70,160,.10) 31px 32px),var(--pp)!important;border:0;border-radius:8px 4px 4px 8px;border-top:4px solid var(--acc);box-shadow:3px 4px 0 #e9dfc6,0 16px 36px rgba(60,40,10,.25)}
+.game-container::before{content:'';position:absolute;top:0;bottom:0;right:34px;width:1px;background:var(--ml);pointer-events:none}
+.game-container::after{content:'';position:absolute;top:-6px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(227,194,109,.55);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.12);pointer-events:none}
+html body .title{font-family:var(--hand);font-weight:700;color:var(--ink)}
+html body .info-box{background:var(--t1);border:1px solid #d8c9a0;border-radius:6px;box-shadow:2px 3px 0 #e9dfc6;color:var(--ink)}
+html body .library-panel{background:var(--straw);border-radius:3px;box-shadow:0 5px 10px rgba(80,60,0,.18);color:#4a3a1a}
+html body .library-panel strong{color:var(--accd)}
+html body .start-btn,html body .library-btn{background:var(--ink);color:#f3dc93;border:1.5px dashed #e3c26d}
+html body .library-btn:nth-of-type(2){background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+html body #message{color:var(--accd)}
+html body .cell{background:linear-gradient(145deg,var(--t3),var(--t1));border:1.5px solid #e3d8bd;border-radius:8px;box-shadow:1px 2px 0 #e9dfc6}
+html body .cell.selected,html body .cell.gold-book,html body .book-item.unlocked{background:linear-gradient(135deg,#f6e7b0,#e3c26d);border-color:var(--gold);box-shadow:0 0 12px rgba(201,154,62,.7)}
+html body .cell.hint{animation:none;outline:2.5px dashed var(--gold)}
+html body .book-item{background:var(--t1);border:1px solid #d8c9a0}
+html.nb-dark body .game-container{color:var(--ink)}
+html.nb-dark body #message,html.nb-dark body .title{color:var(--ink)}
+</style>
+<style id="nb-night">
+/* ===== nb-night v2 ===== */
+html.nb-dark{color-scheme:dark;--ink:#eadfc6;--pp:#241e17;--cd:#2c251d;--straw:#4d3f22;--t1:#2f3224;--t2:#363a28;--t3:#3a3d2a;--accd:#b9c97a;--ml:rgba(125,138,69,.35)}
+html.nb-dark body{background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 30%,#1d1510,#0c0806 78%)!important}
+html.nb-dark body::after{background:radial-gradient(ellipse 65% 60% at 80% 6%,rgba(255,170,80,.09),transparent 70%)!important}
+html.nb-dark body #dark-mode-toggle{background:#2b2118!important;border:1.5px dashed #a87b3c!important;color:#e3c26d!important}
+html.nb-dark body .game-container{background:repeating-linear-gradient(transparent 0 31px,rgba(227,194,109,.06) 31px 32px),#241e17!important;box-shadow:3px 4px 0 #1a1510,0 16px 36px rgba(0,0,0,.6);color:#eadfc6}
+html.nb-dark body .info-box{background:#2f3224;border-color:#4a4a30;box-shadow:2px 3px 0 #1a1510;color:#eadfc6}
+html.nb-dark body .info-box span,html.nb-dark body .info-box{color:#eadfc6}
+html.nb-dark body .library-panel{background:#4d3f22;color:#f3e3b4;box-shadow:0 5px 10px rgba(0,0,0,.45)}
+html.nb-dark body .library-panel strong{color:#cfe08a}
+html.nb-dark body .start-btn,html.nb-dark body .library-btn{background:#3a2c1d;color:#f3dc93;border-color:#a87b3c}
+html.nb-dark body .library-btn:nth-of-type(2){background:transparent;color:#eadfc6;border-color:#8a7a5c}
+html.nb-dark body .cell{background:linear-gradient(145deg,#3a3d2a,#2f3224);border-color:#4a4a30;box-shadow:1px 2px 0 #1a1510}
+html.nb-dark body .cell.selected,html.nb-dark body .cell.gold-book,html.nb-dark body .book-item.unlocked{background:linear-gradient(135deg,#7a6320,#a88a32);border-color:#e3c26d}
+html.nb-dark body .book-item{background:#2f3224;border-color:#4a4a30}
+html.nb-dark body .help-box,html.nb-dark body .collection{background:#2c251d;color:#eadfc6}
+html.nb-dark body .help-box p,html.nb-dark body .help-box b,html.nb-dark body .help-box summary,html.nb-dark body .help-box li{color:#eadfc6!important}
+html.nb-dark body #message{color:#cfe08a}
+</style>
+<style id="nb-day">
+/* ===== nb-day v2 ===== */
+html:not(.nb-dark){--pp:#e6efd0;--t1:#dbe9c2;--t2:#cfe0b0;--t3:#e9f2d6}
+html:not(.nb-dark) body{background:radial-gradient(circle at 20% 10%,#fbe5d2,transparent 55%),radial-gradient(circle at 85% 90%,#d3e8dc,transparent 55%),#efe6d6!important}
+html:not(.nb-dark) body .game-container{background:repeating-linear-gradient(transparent 0 31px,rgba(90,110,40,.10) 31px 32px),#e6efd0!important;box-shadow:3px 4px 0 #cfdcae,0 16px 36px rgba(60,80,20,.22)}
+html:not(.nb-dark) body .info-box{background:#d5e6bb;border-color:#b9cf93;box-shadow:2px 3px 0 #c3d6a2}
+html:not(.nb-dark) body .library-panel{background:#f6dca6}
+html:not(.nb-dark) body .cell{background:linear-gradient(145deg,#eef5df,#d9e8c0);border-color:#bdd09a;box-shadow:1px 2px 0 #c3d6a2}
+html:not(.nb-dark) body .book-item{background:#d9e8c0;border-color:#bdd09a}
+</style>
+</head>
+
+<body>
+
+<script>
+/* ======================================================
+   کدهای مشترک بین صفحات سایت «دفترچه من»
+   (قبلاً این توابع توی چند فایل جدا کپی شده بودن)
+   ====================================================== */
+
+/* ---------- حالت شب/روز ---------- */
+function toggleDarkMode() {
+    const isDark = document.documentElement.classList.toggle('nb-dark');
+    localStorage.setItem('nb-dark-mode', isDark ? '1' : '0');
+    const btn = document.getElementById('dark-mode-toggle');
+    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('dark-mode-toggle');
+    if (btn) {
+        btn.textContent = document.documentElement.classList.contains('nb-dark') ? '☀️' : '🌙';
+    }
+});
+
+/* ---------- منوی کشویی هدر در موبایل ---------- */
+function toggleMobileMenu() {
+    const menu = document.getElementById('headerBtns');
+    if (menu) menu.classList.toggle('open');
+}
+
+/* ======================================================
+   رفع مشکل اسکرول با کیبورد (Windows/دسکتاپ)
+   وقتی روی دکمه‌ای کلیک می‌شه، فوکوس روش می‌مونه. اگه اون دکمه
+   داخل یه container باشه که فقط افقی اسکرول می‌شه (مثل nav)،
+   مرورگر با زدن Page Up/Down یا کلیدهای جهت‌دار سعی می‌کنه همون
+   container رو اسکرول کنه (که عمودی جایی برای اسکرول نداره) و
+   دیگه به صفحه‌ی اصلی نمی‌رسه؛ در نتیجه اسکرول کیبورد قفل می‌شه.
+   راه‌حل: بعد از هر کلیک روی دکمه/لینک، فوکوس رو آزاد می‌کنیم تا
+   کیبورد دوباره کل صفحه رو اسکرول کنه. (فوکوس با تب کیبورد دست‌نخورده
+   می‌مونه چون این فقط بعد از «کلیک» اجرا می‌شه.)
+   ====================================================== */
+document.addEventListener('click', (e) => {
+    const el = e.target.closest('button, a');
+    if (el) requestAnimationFrame(() => el.blur());
+});
+
+/* ======================================================
+   مودال سفارشی به‌جای prompt/confirm بومی مرورگر
+   توی حالت standalone (نصب‌شده روی صفحه‌ی اصلی موبایل) این
+   دیالوگ‌های بومی خیلی وقت‌ها نمایش داده نمی‌شن؛ این نسخه با
+   HTML/CSS خودمون همه‌جا یکسان کار می‌کنه.
+   ====================================================== */
+function nbBuildModal({ message, withInput, defaultValue, danger }) {
+    return new Promise((resolve) => {
+        const prevFocus = document.activeElement;
+        const overlay = document.createElement('div');
+        overlay.className = 'nb-modal-overlay';
+
+        const box = document.createElement('div');
+        box.className = 'nb-modal-box';
+
+        const msg = document.createElement('div');
+        msg.className = 'nb-modal-message';
+        msg.textContent = message;
+        box.appendChild(msg);
+
+        let input = null;
+        if (withInput) {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'nb-modal-input';
+            input.value = defaultValue || '';
+            box.appendChild(input);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'nb-modal-actions';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'nb-modal-btn nb-modal-btn-cancel';
+        cancelBtn.textContent = 'انصراف';
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'nb-modal-btn ' + (danger ? 'nb-modal-btn-danger' : 'nb-modal-btn-ok');
+        okBtn.textContent = danger ? 'حذف کن' : 'تأیید';
+
+        actions.appendChild(cancelBtn);
+        actions.appendChild(okBtn);
+        box.appendChild(actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+
+        function close(result) {
+            overlay.remove();
+            document.removeEventListener('keydown', onKeydown);
+            if (prevFocus && prevFocus.focus) prevFocus.focus();
+            resolve(result);
+        }
+
+        function onKeydown(ev) {
+            if (ev.key === 'Escape') { ev.preventDefault(); close(withInput ? null : false); }
+            if (ev.key === 'Enter') { ev.preventDefault(); okBtn.click(); }
+        }
+
+        cancelBtn.addEventListener('click', () => close(withInput ? null : false));
+        okBtn.addEventListener('click', () => close(withInput ? (input.value.trim() || null) : true));
+        overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(withInput ? null : false); });
+        document.addEventListener('keydown', onKeydown);
+
+        (input || okBtn).focus();
+        if (input) input.select();
+    });
+}
+
+function nbPrompt(message, defaultValue) {
+    return nbBuildModal({ message, withInput: true, defaultValue });
+}
+
+function nbConfirm(message, danger) {
+    return nbBuildModal({ message, withInput: false, danger });
+}
+
+/* ======================================================
+   ذخیره‌سازی با ظرفیت بالا (IndexedDB)
+   localStorage معمولاً فقط ۵-۱۰ مگابایت جا داره. برای اینکه
+   کاربرهایی که متن زیاد می‌نویسن به این سقف نخورن، داده‌ی
+   هر پروژه رو توی IndexedDB نگه می‌داریم (ظرفیتش خیلی بیشتره)
+   و فقط اطلاعات کوچیک (لیست پروژه‌ها و پروژه‌ی فعال) توی
+   localStorage می‌مونه چون سریع و همزمانه.
+   ====================================================== */
+const NB_IDB_NAME = 'nb-storage';
+const NB_IDB_STORE = 'projectData';
+let _nbIdbPromise = null;
+
+function nbIdbOpen() {
+    if (_nbIdbPromise) return _nbIdbPromise;
+    _nbIdbPromise = new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) { reject(new Error('IndexedDB not supported')); return; }
+        const req = indexedDB.open(NB_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(NB_IDB_STORE)) {
+                req.result.createObjectStore(NB_IDB_STORE);
+            }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+    return _nbIdbPromise;
+}
+
+async function nbIdbGet(key) {
+    try {
+        const db = await nbIdbOpen();
+        return await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readonly');
+            const req = tx.objectStore(NB_IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+            req.onerror = () => reject(req.error);
+        });
+    } catch (e) { return null; }
+}
+
+async function nbIdbSet(key, value) {
+    try {
+        const db = await nbIdbOpen();
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readwrite');
+            tx.objectStore(NB_IDB_STORE).put(value, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+        return true;
+    } catch (e) { return false; }
+}
+
+async function nbIdbDelete(key) {
+    try {
+        const db = await nbIdbOpen();
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(NB_IDB_STORE, 'readwrite');
+            tx.objectStore(NB_IDB_STORE).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+        });
+        return true;
+    } catch (e) { return false; }
+}
+
+/* ======================================================
+   سیستم چند پروژه‌ای (دفترچه نویسندگی و دفترچه کتاب‌خوان)
+   قبلاً این منطق توی دو فایل جدا و تقریباً عین هم کپی شده بود؛
+   حالا یک نسخه‌ی مشترک با تنظیمات جدا برای هر صفحه.
+   ====================================================== */
+function createProjectManager(cfg) {
+    const NS = cfg.ns;
+    const PROJECTS_KEY = `${NS}-projects`;
+    const ACTIVE_KEY = `${NS}-active-project`;
+    const MIGRATED_FLAG = `${NS}-idb-migrated`;
+    const projDataKey = (id) => `${NS}-proj-${id}`;
+
+    function getProjects() {
+        try { return JSON.parse(localStorage.getItem(PROJECTS_KEY)) || []; }
+        catch (e) { return []; }
+    }
+    function saveProjects(list) { localStorage.setItem(PROJECTS_KEY, JSON.stringify(list)); }
+    function getActiveId() { return localStorage.getItem(ACTIVE_KEY); }
+    function setActiveId(id) { localStorage.setItem(ACTIVE_KEY, id); }
+    function uid() { return 'p' + Date.now() + Math.floor(Math.random() * 1000); }
+
+    async function getProjectData(id) {
+        const fromIdb = await nbIdbGet(projDataKey(id));
+        if (fromIdb) return fromIdb;
+        try {
+            const legacy = JSON.parse(localStorage.getItem(projDataKey(id)) || 'null');
+            return legacy || {};
+        } catch (e) { return {}; }
+    }
+
+    async function setProjectData(id, data) {
+        const ok = await nbIdbSet(projDataKey(id), data);
+        if (ok) {
+            localStorage.removeItem(projDataKey(id));
+        } else {
+            try {
+                localStorage.setItem(projDataKey(id), JSON.stringify(data));
+            } catch (e) {
+                alert('حافظه‌ی مرورگر پر شده. لطفاً یکی از پروژه‌های قدیمی رو حذف کن تا بشه ادامه داد.');
+            }
+        }
+    }
+
+    async function deleteProjectData(id) {
+        await nbIdbDelete(projDataKey(id));
+        localStorage.removeItem(projDataKey(id));
+    }
+
+    async function migrateAndInit() {
+        let projects = getProjects();
+        if (projects.length === 0) {
+            const legacyData = {};
+            let hasLegacy = false;
+            document.querySelectorAll('textarea').forEach(t => {
+                const v = localStorage.getItem(t.id);
+                if (v) { hasLegacy = true; legacyData[t.id] = v; }
+            });
+            const id = uid();
+            projects = [{ id, name: hasLegacy ? cfg.legacyName : cfg.firstItemName }];
+            saveProjects(projects);
+            setActiveId(id);
+            await setProjectData(id, legacyData);
+        } else if (!localStorage.getItem(MIGRATED_FLAG)) {
+            // انتقال یک‌باره‌ی داده‌های قدیمی از localStorage به IndexedDB
+            for (const p of projects) {
+                const raw = localStorage.getItem(projDataKey(p.id));
+                if (raw) {
+                    try {
+                        await nbIdbSet(projDataKey(p.id), JSON.parse(raw));
+                        localStorage.removeItem(projDataKey(p.id));
+                    } catch (e) { /* اگه خطا داد، نسخه‌ی قدیمی دست‌نخورده می‌مونه */ }
+                }
+            }
+        }
+        localStorage.setItem(MIGRATED_FLAG, '1');
+        if (!getActiveId() || !projects.find(p => p.id === getActiveId())) {
+            setActiveId(projects[0].id);
+        }
+    }
+
+    function renderProjectSelector() {
+        const select = document.getElementById('project-select');
+        const projects = getProjects();
+        const activeId = getActiveId();
+        select.innerHTML = '';
+        projects.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.name;
+            if (p.id === activeId) opt.selected = true;
+            select.appendChild(opt);
+        });
+    }
+
+    async function loadActiveProjectIntoForm() {
+        const id = getActiveId();
+        const data = await getProjectData(id);
+        document.querySelectorAll('textarea').forEach(t => {
+            t.value = data[t.id] || '';
+        });
+    }
+
+    async function switchProject(id) {
+        setActiveId(id);
+        await loadActiveProjectIntoForm();
+    }
+
+    async function createNewProject() {
+        // به‌جای window.prompt (که توی PWA نصب‌شده روی موبایل/iOS
+        // خیلی وقت‌ها اصلاً نمایش داده نمی‌شه) از مودال خودمون استفاده می‌کنیم
+        const name = await nbPrompt(cfg.newPromptText, cfg.newPromptDefault);
+        if (!name) return;
+        const id = uid();
+        const projects = getProjects();
+        projects.push({ id, name });
+        saveProjects(projects);
+        await setProjectData(id, {});
+        setActiveId(id);
+        renderProjectSelector();
+        await loadActiveProjectIntoForm();
+    }
+
+    async function renameCurrentProject() {
+        const id = getActiveId();
+        const projects = getProjects();
+        const proj = projects.find(p => p.id === id);
+        if (!proj) return;
+        const name = await nbPrompt(cfg.renamePromptText, proj.name);
+        if (!name) return;
+        proj.name = name;
+        saveProjects(projects);
+        renderProjectSelector();
+    }
+
+    async function deleteCurrentProject() {
+        const projects = getProjects();
+        if (projects.length <= 1) {
+            await nbConfirm(cfg.minItemsAlert);
+            return;
+        }
+        const id = getActiveId();
+        const proj = projects.find(p => p.id === id);
+        const ok = await nbConfirm(cfg.deleteConfirm(proj.name), true);
+        if (!ok) return;
+
+        await deleteProjectData(id);
+        const remaining = projects.filter(p => p.id !== id);
+        saveProjects(remaining);
+        setActiveId(remaining[0].id);
+        renderProjectSelector();
+        await loadActiveProjectIntoForm();
+    }
+
+    async function saveActiveProjectField(textarea) {
+        const id = getActiveId();
+        const data = await getProjectData(id);
+        data[textarea.id] = textarea.value;
+        await setProjectData(id, data);
+    }
+
+    return {
+        getProjects, getActiveId, setActiveId,
+        migrateAndInit, renderProjectSelector, loadActiveProjectIntoForm,
+        switchProject, createNewProject, renameCurrentProject, deleteCurrentProject,
+        saveActiveProjectField
+    };
+}
+</script>
+
+<div class="game-container">
+
+<div style="display: flex; align-items: center; gap: 20px;">
+    <a href="index.html" style="background-color: #7c3aed; color: #ffffff; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold; border: 1px solid #c4b5fd;">
+        🏠 بازگشت
+    </a>
+</div>
+
+<h1 class="title">
+
+📚 کتابخانه اسرارآمیز
+
+</h1>
+
+
+
+
+
+
+
+
+<div class="info-panel">
+
+
+
+<div class="info-box">
+
+⭐ امتیاز
+
+<span id="score">
+
+0
+
+</span>
+
+</div>
+
+
+
+
+<div class="info-box">
+
+🏆 رکورد
+
+<span id="high-score">
+
+0
+
+</span>
+
+</div>
+
+
+
+
+<div class="info-box">
+
+⏳ زمان
+
+<span id="timer">
+
+100
+
+</span>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="library-panel">
+
+📖 سطح خواننده:
+
+<strong id="reader-level">
+🌱 تازه‌کار
+</strong>
+
+<br>
+
+آخرین کشف:
+
+<strong id="current-book">
+هنوز کتابی کشف نشده 📖
+</strong>
+
+
+<div class="collection" id="collection">
+
+<div class="book-item unlocked">
+📕
+</div>
+
+<div class="book-item">
+📗
+</div>
+
+<div class="book-item">
+📘
+</div>
+
+<div class="book-item">
+📙
+</div>
+
+<div class="book-item">
+📚
+</div>
+
+</div>
+
+</div>
+
+
+<button class="start-btn" data-click="startGame">
+
+
+شروع بازی 📖
+
+
+</button>
+
+
+
+
+
+<div id="message">
+
+
+</div>
+
+
+
+
+
+<div id="board">
+
+
+</div>
+
+
+
+
+<button class="library-btn" data-click="openLibrary">
+
+
+📚 کتابخانه من
+
+
+</button>
+
+
+<footer>
+
+<details class="help-box">
+
+<summary>📖 راهنمای بازی</summary>
+
+
+<p style="margin-top:10px;font-size:.9rem;line-height:1.8;">
+
+🖱️ <b>روش جابه‌جایی:</b><br>
+روی یک کتاب کلیک کنید تا انتخاب شود.<br>
+سپس روی یکی از کتاب‌های مجاور آن کلیک کنید تا جای آن‌ها عوض شود.<br>
+❗ برای بازی نیازی به کشیدن (Drag/Swipe) کتاب‌ها نیست.<br>
+💡 کتاب‌های ویژه فقط با یک کلیک فعال می‌شوند.
+
+<br><br>
+
+📚 <b>هدف بازی:</b><br>
+سه کتاب مشابه را کنار هم قرار بده و امتیاز بگیر.
+
+
+<br><br>
+
+
+✨ <b>کتاب‌های ویژه:</b><br>
+
+👑📖 کتاب طلایی:
+یک ردیف کامل را پاک می‌کند.
+
+<br>
+
+✨📚 کتاب جادویی:
+پرتکرارترین نوع کتاب روی صفحه را حذف می‌کند.
+
+<br>
+
+⏳📖 کتاب زمان:
+3 ثانیه به زمان اضافه می‌کند.
+
+
+<br><br>
+🔨 <b>ساخت کتاب ویژه:</b><br>
+ترکیب ۴ کتاب = طلایی، ۵ کتاب = جادویی، ۶ کتاب یا بیشتر = زمان.
+<br><br>
+⏸️ اگر از صفحه‌ی بازی بیرون بروی، تایمر خودکار متوقف می‌شود.
+<br><br>
+
+
+🏆 <b>سطح‌های خواننده:</b><br>
+
+🌱 تازه‌کار<br>
+🌿 کتاب‌خوان<br>
+📚 عاشق داستان<br>
+🔍 جستجوگر<br>
+🏛️ استاد کتاب
+
+
+<br><br>
+
+
+💡 راهنما فقط ۶ بار در هر بازی قابل استفاده است.
+
+
+</p>
+
+
+</details>
+</footer>
+<button class="library-btn" id="hint-btn" data-click="showHint">💡راهنمای حرکت (6)</button>
+
+
+
+<script>
+// =========================
+// جورچین کتاب‌ها — منطق بازی
+// =========================
+
+// سطح‌های قابل کشف
+const unlockBooks = [
+    { score: 0,    icon: "📕", level: "🌱 تازه‌کار" },
+    { score: 500,  icon: "📗", level: "🌿 کتاب‌خوان" },
+    { score: 1000, icon: "📘", level: "📚 عاشق داستان" },
+    { score: 2000, icon: "📙", level: "🔍 جستجوگر" },
+    { score: 4000, icon: "📚", level: "🏛️ استاد کتاب" }
+];
+
+const boardSize = 8;
+const START_TIME = 100;   // ثانیه
+const START_HINTS = 6;    // تعداد راهنما در هر بازی
+const TIME_BONUS = 3;     // ثانیه‌ی کتاب زمان
+
+// کتاب‌های ویژه
+const specialBooks = {
+    gold: "👑📖",
+    magic: "✨📚",
+    time: "⏳📖"
+};
+
+const weightedBooks = [
+    "📕", "📕", "📕",
+    "📗", "📗", "📗",
+    "📘", "📘", "📘",
+    "📙", "📙",
+    "📖", "📖",
+    "📓", "📔"
+];
+
+// ---- وضعیت بازی ----
+let board = [];
+let score = 0;
+let highScore = 0;
+let combo = 0;
+
+let timer = null;
+let endAt = 0;                         // لحظه‌ی پایان (ms)
+let remainingMs = START_TIME * 1000;   // زمان باقی‌مانده هنگام توقف
+
+let gameStarted = false;   // بازی در جریان است
+let hasStartedOnce = false;
+let paused = false;        // توقف خودکار وقتی تب پنهان است
+let busy = false;          // انیمیشن / آبشار در جریان است (کلیک‌ها قفل)
+let finishPending = false; // زمان تمام شده ولی آبشار هنوز تمام نشده
+
+let hintCount = START_HINTS;
+let activeHint = null;
+let selectedPos = null;
+
+let runId = 0;             // هر بازی جدید، اجرای قبلی را باطل می‌کند
+
+// ---- عناصر صفحه ----
+const boardElement = document.getElementById("board");
+const scoreElement = document.getElementById("score");
+const highScoreElement = document.getElementById("high-score");
+const timerElement = document.getElementById("timer");
+const messageElement = document.getElementById("message");
+const levelElement = document.getElementById("reader-level");
+const currentBookElement = document.getElementById("current-book");
+const startButton = document.querySelector(".start-btn");
+const hintButton = document.getElementById("hint-btn");
+
+// ---- ابزارها ----
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const inRange = (r, c) => r >= 0 && r < boardSize && c >= 0 && c < boardSize;
+const isSpecial = (v) =>
+    v === specialBooks.gold || v === specialBooks.magic || v === specialBooks.time;
+const isPlain = (v) => !!v && !isSpecial(v);
+
+function storeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storeSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* حالت خصوصی / پر بودن حافظه */ }
+}
+
+function showMessage(text) {
+    messageElement.innerText = text;
+}
+
+function randomBook() {
+    return weightedBooks[Math.floor(Math.random() * weightedBooks.length)];
+}
+
+// =========================
+// پیدا کردن سه‌تایی‌ها
+// (کتاب ویژه و خانه‌ی خالی هرگز با هم ترکیب نمی‌شوند)
+// =========================
+function matchMap(b) {
+    const hit = Array.from({ length: boardSize }, () => new Array(boardSize).fill(false));
+
+    for (let r = 0; r < boardSize; r++) {
+        let c = 0;
+        while (c < boardSize) {
+            let e = c;
+            while (e + 1 < boardSize && b[r][e + 1] === b[r][c]) e++;
+            if (isPlain(b[r][c]) && e - c + 1 >= 3) {
+                for (let k = c; k <= e; k++) hit[r][k] = true;
+            }
+            c = e + 1;
+        }
+    }
+
+    for (let c = 0; c < boardSize; c++) {
+        let r = 0;
+        while (r < boardSize) {
+            let e = r;
+            while (e + 1 < boardSize && b[e + 1][c] === b[r][c]) e++;
+            if (isPlain(b[r][c]) && e - r + 1 >= 3) {
+                for (let k = r; k <= e; k++) hit[k][c] = true;
+            }
+            r = e + 1;
+        }
+    }
+    return hit;
+}
+
+function hasMatch(b) {
+    return matchMap(b).some((row) => row.some(Boolean));
+}
+
+// گروه‌بندی خانه‌های تطبیق‌یافته: هر گروه یک ترکیب مستقل است
+function findGroups(b) {
+    const hit = matchMap(b);
+    const seen = Array.from({ length: boardSize }, () => new Array(boardSize).fill(false));
+    const groups = [];
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+    for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+            if (!hit[r][c] || seen[r][c]) continue;
+            const book = b[r][c];
+            const stack = [[r, c]];
+            const group = [];
+            seen[r][c] = true;
+            while (stack.length) {
+                const [y, x] = stack.pop();
+                group.push({ row: y, col: x });
+                for (const [dy, dx] of dirs) {
+                    const ny = y + dy, nx = x + dx;
+                    if (inRange(ny, nx) && hit[ny][nx] && !seen[ny][nx] && b[ny][nx] === book) {
+                        seen[ny][nx] = true;
+                        stack.push([ny, nx]);
+                    }
+                }
+            }
+            groups.push(group);
+        }
+    }
+    return groups;
+}
+
+function swapData(b, r1, c1, r2, c2) {
+    const t = b[r1][c1];
+    b[r1][c1] = b[r2][c2];
+    b[r2][c2] = t;
+}
+
+// اولین حرکت معتبر (برای راهنما و بررسی بن‌بست)
+function findMove(b) {
+    for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+            for (const [dr, dc] of [[0, 1], [1, 0]]) {
+                const nr = r + dr, nc = c + dc;
+                if (!inRange(nr, nc)) continue;
+                if (!isPlain(b[r][c]) || !isPlain(b[nr][nc])) continue;
+                swapData(b, r, c, nr, nc);
+                const ok = hasMatch(b);
+                swapData(b, r, c, nr, nc);
+                if (ok) return { r1: r, c1: c, r2: nr, c2: nc };
+            }
+        }
+    }
+    return null;
+}
+
+function findSpecialCell(b) {
+    for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+            if (isSpecial(b[r][c])) return { row: r, col: c };
+        }
+    }
+    return null;
+}
+
+// حرکت ممکن = یک جابه‌جایی معتبر یا یک کتاب ویژه‌ی قابل فعال‌سازی
+function hasPossibleMove(b) {
+    return !!findSpecialCell(b) || !!findMove(b);
+}
+
+// جلوگیری از ساخته شدن سه‌تایی هنگام چیدن
+function createsMatch(b, row, col, book) {
+    if (col >= 2 && b[row][col - 1] === book && b[row][col - 2] === book) return true;
+    if (row >= 2 && b[row - 1][col] === book && b[row - 2][col] === book) return true;
+    return false;
+}
+
+// =========================
+// ساخت جدول (بدون سه‌تایی اولیه و حتماً با یک حرکت ممکن)
+// =========================
+function makeBoard() {
+    let b = [];
+    for (let attempt = 0; attempt < 300; attempt++) {
+        b = [];
+        for (let r = 0; r < boardSize; r++) {
+            b[r] = [];
+            for (let c = 0; c < boardSize; c++) {
+                let book, tries = 0;
+                do {
+                    book = randomBook();
+                    tries++;
+                } while (createsMatch(b, r, c, book) && tries < 30);
+                b[r][c] = book;
+            }
+        }
+        if (!hasMatch(b) && findMove(b)) return b;
+    }
+    return b;
+}
+
+// =========================
+// نمایش
+// =========================
+function createCell(row, col, book) {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    if (isSpecial(book)) {
+        cell.classList.add("special");
+        if (book === specialBooks.gold) cell.classList.add("gold-book");
+        if (book === specialBooks.magic) cell.classList.add("magic-book");
+        if (book === specialBooks.time) cell.classList.add("time-book");
+    }
+    cell.dataset.row = row;
+    cell.dataset.col = col;
+    cell.innerText = book || "";
+    boardElement.appendChild(cell);
+}
+
+function renderBoard() {
+    boardElement.innerHTML = "";
+    selectedPos = null;
+    activeHint = null;
+    for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+            createCell(r, c, board[r][c]);
+        }
+    }
+}
+
+function cellAt(row, col) {
+    return boardElement.children[row * boardSize + col] || null;
+}
+
+function shakeCell(cell) {
+    cell.classList.add("invalid");
+    setTimeout(() => cell.classList.remove("invalid"), 400);
+}
+
+// =========================
+// تایمر (بر پایه‌ی زمان واقعی، با توقف خودکار وقتی تب پنهان است)
+// =========================
+function currentRemainingMs() {
+    return paused ? remainingMs : Math.max(0, endAt - Date.now());
+}
+
+function updateTimerLabel() {
+    timerElement.innerText = Math.ceil(currentRemainingMs() / 1000);
+}
+
+function startTicking() {
+    clearInterval(timer);
+    timer = setInterval(tick, 250);
+}
+
+function tick() {
+    if (!gameStarted || paused) return;
+    updateTimerLabel();
+    if (currentRemainingMs() <= 0) {
+        clearInterval(timer);
+        timeUp();
+    }
+}
+
+function timeUp() {
+    // اگر آبشاری در جریان است، اجازه بده تمام شود تا صفحه نیمه‌کاره نماند
+    if (busy) {
+        finishPending = true;
+        timerElement.innerText = 0;
+    } else {
+        endGame();
+    }
+}
+
+function endGame() {
+    finishPending = false;
+    gameStarted = false;
+    paused = false;
+    clearInterval(timer);
+    clearSelection();
+    timerElement.innerText = 0;
+    showMessage("⏰ زمان تمام شد | امتیاز: " + score);
+    storeHighScore();
+    updateStartButton();
+}
+
+function addTime(seconds) {
+    if (paused) remainingMs += seconds * 1000;
+    else endAt += seconds * 1000;
+    updateTimerLabel();
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (!gameStarted || finishPending) return;
+    if (document.hidden) {
+        if (!paused) {
+            remainingMs = Math.max(0, endAt - Date.now());
+            paused = true;
+            clearInterval(timer);
+        }
+    } else if (paused) {
+        paused = false;
+        endAt = Date.now() + remainingMs;
+        startTicking();
+    }
+});
+
+// =========================
+// شروع بازی
+// =========================
+function startGame() {
+    runId++;                 // هر انیمیشن/آبشار نیمه‌کاره‌ی بازی قبلی باطل می‌شود
+    clearInterval(timer);
+
+    score = 0;
+    combo = 0;
+    hintCount = START_HINTS;
+    busy = false;
+    paused = false;
+    finishPending = false;
+    activeHint = null;
+    selectedPos = null;
+    gameStarted = true;
+    hasStartedOnce = true;
+
+    loadHighScore();
+    board = makeBoard();
+    renderBoard();
+
+    scoreElement.innerText = score;
+    showMessage("");
+
+    remainingMs = START_TIME * 1000;
+    endAt = Date.now() + remainingMs;
+    updateTimerLabel();
+
+    updateLibrary();
+    updateHintButton();
+    updateStartButton();
+    startTicking();
+}
+
+function updateStartButton() {
+    if (!startButton) return;
+    startButton.innerText = gameStarted ? "شروع دوباره 🔄" : "شروع بازی 📖";
+}
+
+function updateHintButton() {
+    if (!hintButton) return;
+    hintButton.innerText = "💡راهنمای حرکت (" + hintCount + ")";
+}
+
+// =========================
+// انتخاب و جابه‌جایی
+// =========================
+function clearSelection() {
+    if (selectedPos) {
+        const c = cellAt(selectedPos.row, selectedPos.col);
+        if (c) c.classList.remove("selected");
+    }
+    selectedPos = null;
+}
+
+function selectCell(cell) {
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+
+    if (!selectedPos) {
+        selectedPos = { row, col };
+        cell.classList.add("selected");
+        return;
+    }
+
+    const first = selectedPos;
+    clearSelection();
+
+    if (first.row === row && first.col === col) return;
+
+    if (Math.abs(first.row - row) + Math.abs(first.col - col) === 1) {
+        trySwap(first.row, first.col, row, col);
+    } else {
+        showMessage("📚 فقط کتاب‌های کنار هم را انتخاب کن");
+        shakeCell(cell);
+    }
+}
+
+function release(id) {
+    if (id !== runId) return;   // بازی جدیدی شروع شده؛ وضعیتش را خراب نکن
+    busy = false;
+    if (finishPending) endGame();
+}
+
+async function trySwap(r1, c1, r2, c2) {
+    busy = true;
+    const id = runId;
+    try {
+        const a = cellAt(r1, c1);
+        const b = cellAt(r2, c2);
+        showMessage("");
+
+        if (a && b) {
+            a.classList.add("moving");
+            b.classList.add("moving");
+            const ra = a.getBoundingClientRect();
+            const rb = b.getBoundingClientRect();
+            const x = rb.left - ra.left;
+            const y = rb.top - ra.top;
+            a.style.transform = `translate(${x}px,${y}px)`;
+            b.style.transform = `translate(${-x}px,${-y}px)`;
+        }
+        await wait(300);
+        if (id !== runId) return;
+
+        swapData(board, r1, c1, r2, c2);
+
+        if (!hasMatch(board)) {
+            swapData(board, r1, c1, r2, c2);   // برگرداندن
+            renderBoard();
+            showMessage("📖 این حرکت کتاب جدیدی پیدا نکرد");
+            return;
+        }
+
+        renderBoard();
+        await resolveBoard(id, [{ row: r1, col: c1 }, { row: r2, col: c2 }]);
+    } finally {
+        release(id);
+    }
+}
+
+// =========================
+// آبشار: حذف → ساخت ویژه → سقوط → تکرار تا پایدار شدن
+// =========================
+function pickSpecialSpot(group, preferred) {
+    if (preferred) {
+        const hit = group.find((m) => preferred.some((p) => p.row === m.row && p.col === m.col));
+        if (hit) return hit;
+    }
+    const sameRow = group.every((m) => m.row === group[0].row);
+    const sameCol = group.every((m) => m.col === group[0].col);
+    if (sameRow) {
+        const s = group.slice().sort((a, b) => a.col - b.col);
+        return s[Math.floor(s.length / 2)];
+    }
+    if (sameCol) {
+        const s = group.slice().sort((a, b) => a.row - b.row);
+        return s[Math.floor(s.length / 2)];
+    }
+    const avgRow = Math.round(group.reduce((s, m) => s + m.row, 0) / group.length);
+    const avgCol = Math.round(group.reduce((s, m) => s + m.col, 0) / group.length);
+    return group.reduce((best, cur) => {
+        const d1 = Math.abs(cur.row - avgRow) + Math.abs(cur.col - avgCol);
+        const d2 = Math.abs(best.row - avgRow) + Math.abs(best.col - avgCol);
+        return d1 < d2 ? cur : best;
+    });
+}
+
+function dropAndFill() {
+    for (let col = 0; col < boardSize; col++) {
+        let write = boardSize - 1;
+        for (let r = boardSize - 1; r >= 0; r--) {
+            if (board[r][col] !== null) {
+                if (write !== r) {
+                    board[write][col] = board[r][col];
+                    board[r][col] = null;
+                }
+                write--;
+            }
+        }
+        for (let r = 0; r <= write; r++) {
+            let nb, tries = 0;
+            do {
+                nb = randomBook();
+                tries++;
+            } while (createsMatch(board, r, col, nb) && tries < 20);
+            board[r][col] = nb;
+        }
+    }
+}
+
+async function resolveBoard(id, preferred) {
+    combo = 0;
+
+    while (true) {
+        const groups = findGroups(board);
+        if (groups.length === 0) break;
+
+        combo++;
+        groups.forEach((g) => g.forEach((m) => {
+            const c = cellAt(m.row, m.col);
+            if (c) c.classList.add("removing");
+        }));
+
+        await wait(350);
+        if (id !== runId) return;
+
+        // امتیاز
+        const total = groups.reduce((s, g) => s + g.length, 0);
+        const points = total * 10 * combo;
+        score += points;
+        scoreElement.innerText = score;
+        if (combo > 1) showMessage("🔥 کمبو x" + combo + " | +" + points);
+
+        // حذف و ساخت کتاب ویژه برای هر گروه (۴ = طلایی، ۵ = جادویی، ۶+ = زمان)
+        const created = [];
+        groups.forEach((g) => {
+            g.forEach((m) => { board[m.row][m.col] = null; });
+            let kind = null;
+            if (g.length >= 6) kind = specialBooks.time;
+            else if (g.length === 5) kind = specialBooks.magic;
+            else if (g.length === 4) kind = specialBooks.gold;
+            if (kind) {
+                const spot = pickSpecialSpot(g, preferred);
+                board[spot.row][spot.col] = kind;
+                created.push({ spot, kind });
+            }
+        });
+        preferred = null;
+
+        if (created.length) showMessage("✨ کتاب ویژه کشف شد: " + created[created.length - 1].kind);
+
+        updateHighScore();
+        updateLibrary();
+        renderBoard();
+        created.forEach(({ spot }) => {
+            const c = cellAt(spot.row, spot.col);
+            if (c) c.classList.add("new-special");
+        });
+
+        await wait(300);
+        if (id !== runId) return;
+
+        dropAndFill();
+        renderBoard();
+
+        await wait(500);
+        if (id !== runId) return;
+    }
+
+    combo = 0;
+
+    if (!hasPossibleMove(board)) {
+        showMessage("🔄 کتابخانه در حال مرتب شدن...");
+        await wait(900);
+        if (id !== runId) return;
+        board = makeBoard();
+        renderBoard();
+    }
+}
+
+// =========================
+// کتاب‌های ویژه
+// =========================
+async function activateSpecial(row, col) {
+    const value = board[row][col];
+    if (!isSpecial(value)) return;
+
+    busy = true;
+    const id = runId;
+    try {
+        clearSelection();
+
+        if (value === specialBooks.gold) {
+            // کتاب طلایی: یک ردیف کامل
+            for (let c = 0; c < boardSize; c++) board[row][c] = null;
+            score += 150;
+            showMessage("👑📖 کتاب طلایی ردیف را پاک کرد!");
+        }
+        else if (value === specialBooks.magic) {
+            // کتاب جادویی: پرتکرارترین نوع کتاب روی صفحه
+            const counter = {};
+            let bestBook = null, max = 0;
+            for (let r = 0; r < boardSize; r++) {
+                for (let c = 0; c < boardSize; c++) {
+                    const bk = board[r][c];
+                    if (isPlain(bk)) {
+                        counter[bk] = (counter[bk] || 0) + 1;
+                        if (counter[bk] > max) { max = counter[bk]; bestBook = bk; }
+                    }
+                }
+            }
+            if (!bestBook) {
+                showMessage("✨ کتابی برای حذف پیدا نشد");
+                return;
+            }
+            for (let r = 0; r < boardSize; r++) {
+                for (let c = 0; c < boardSize; c++) {
+                    if (board[r][c] === bestBook) board[r][c] = null;
+                }
+            }
+            board[row][col] = null;
+            score += 250;
+            showMessage("✨📚 کتاب جادویی " + bestBook + " ها را پیدا کرد!");
+        }
+        else if (value === specialBooks.time) {
+            // کتاب زمان
+            addTime(TIME_BONUS);
+            board[row][col] = null;
+            score += 100;
+            showMessage("⏳📖 " + TIME_BONUS + " ثانیه به زمان اضافه شد!");
+        }
+
+        scoreElement.innerText = score;
+        updateHighScore();
+        updateLibrary();
+        renderBoard();
+
+        await wait(300);
+        if (id !== runId) return;
+
+        dropAndFill();
+        renderBoard();
+
+        await wait(500);
+        if (id !== runId) return;
+
+        await resolveBoard(id, null);
+    } finally {
+        release(id);
+    }
+}
+
+// =========================
+// راهنمای حرکت (هر راهنما فقط یک بار شارژ می‌شود تا وقتی صفحه عوض شود)
+// =========================
+function showHint() {
+    if (!gameStarted || busy || paused || finishPending) return;
+
+    if (activeHint) {
+        showMessage(activeHint.msg);
+        return;
+    }
+    if (hintCount <= 0) {
+        showMessage("📚 بودجه راهنما تمام شده!");
+        return;
+    }
+
+    const move = findMove(board);
+    if (move) {
+        const a = cellAt(move.r1, move.c1);
+        const b = cellAt(move.r2, move.c2);
+        if (a) a.classList.add("hint");
+        if (b) b.classList.add("hint");
+        activeHint = { msg: "💡 این دو کتاب را جابه‌جا کن" };
+    } else {
+        const sp = findSpecialCell(board);
+        if (!sp) {
+            showMessage("🔍 هیچ حرکت ترکیبی پیدا نشد");
+            return;
+        }
+        const c = cellAt(sp.row, sp.col);
+        if (c) c.classList.add("hint");
+        activeHint = { msg: "💡 این کتاب ویژه را فعال کن" };
+    }
+
+    hintCount--;
+    updateHintButton();
+    showMessage(activeHint.msg);
+}
+
+// =========================
+// کتابخانه و رکورد
+// =========================
+function updateLibrary() {
+    let unlocked = unlockBooks[0];
+    for (const book of unlockBooks) {
+        if (score >= book.score) unlocked = book;
+    }
+
+    levelElement.innerText = unlocked.level;
+
+    if (score <= 0) {
+        currentBookElement.innerText = "هنوز کتابی کشف نشده 📖";
+    } else if (unlocked === unlockBooks[unlockBooks.length - 1]) {
+        currentBookElement.innerText = "📚  ✨ رتبه نهایی";
+    } else {
+        currentBookElement.innerText = unlocked.icon;
+    }
+
+    // قفسه‌ی کتاب‌ها دائمی است و بر اساس بهترین امتیاز باز می‌شود
+    const best = Math.max(score, highScore);
+    const items = document.querySelectorAll(".book-item");
+    unlockBooks.forEach((book, index) => {
+        if (items[index]) items[index].classList.toggle("unlocked", best >= book.score);
+    });
+}
+
+function openLibrary() {
+    const best = Math.max(score, highScore);
+    let unlockedCount = 0;
+    unlockBooks.forEach((book) => { if (best >= book.score) unlockedCount++; });
+    showMessage("📚 شما " + unlockedCount + " کتاب از " + unlockBooks.length + " کتابخانه را کشف کرده‌اید ✨");
+}
+
+function loadHighScore() {
+    highScore = Number(storeGet("bookMatchHigh")) || 0;
+    highScoreElement.innerText = highScore;
+}
+
+function storeHighScore() {
+    storeSet("bookMatchHigh", highScore);
+}
+
+function updateHighScore() {
+    if (score > highScore) {
+        highScore = score;
+        highScoreElement.innerText = highScore;
+        storeHighScore();
+    }
+}
+
+// =========================
+// کلیک روی صفحه
+// =========================
+boardElement.addEventListener("click", (e) => {
+    const cell = e.target.closest(".cell");
+    if (!cell) return;
+
+    if (!gameStarted) {
+        if (!hasStartedOnce) showMessage("▶️ برای شروع، دکمه‌ی «شروع بازی» را بزن 📖");
+        return;
+    }
+    if (busy || paused || finishPending) return;
+
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+    const value = board[row] && board[row][col];
+    if (!value) return;
+
+    if (isSpecial(value)) {
+        activateSpecial(row, col);
+        return;
+    }
+    selectCell(cell);
+});
+
+// =========================
+// آماده‌سازی اولیه‌ی صفحه (قبل از شروع: صفحه نمایش داده می‌شود ولی قفل است)
+// =========================
+(function init() {
+    loadHighScore();
+    board = makeBoard();
+    renderBoard();
+    updateLibrary();
+    updateHintButton();
+    updateStartButton();
+    timerElement.innerText = START_TIME;
+    showMessage("▶️ برای شروع، دکمه‌ی «شروع بازی» را بزن 📖");
+})();
+</script>
+
+
+</div>
+
+
+<script src="a11y.js" defer></script>
+</body>
+
+
+</html>
