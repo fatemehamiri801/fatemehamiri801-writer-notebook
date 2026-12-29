@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-notebook-v140";
+const CACHE_NAME = "my-notebook-v141";
 // اپدیت های سرویس ورکر
 const ASSETS = [
     "./",
