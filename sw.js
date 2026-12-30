@@ -1,6 +1,10 @@
-const CACHE_NAME = "my-notebook-v141";
+const CACHE_NAME = "my-notebook-v145";
 // اپدیت های سرویس ورکر
 const ASSETS = [
+  "./nav-ui.js",
+  "./fx.js",
+  "./fx.css",
+  "./nav-ui.css",
     "./",
     "./index.html",
     "./nevisandegi.html",
@@ -22,15 +26,10 @@ const ASSETS = [
     "./icon-maskable-512.png",
     "./style.css",
     "./theme-day.css",
-    "./fonts.css"
 ];
 
 // فونت‌ها فایل‌های جدا هستن؛ اگه یکی‌شون هنوز روی سرور نباشه نصب سرویس‌ورکر نباید خراب بشه
 const FONT_FILES = [
-    "./fonts/Vazirmatn-Regular.woff2",
-    "./fonts/Vazirmatn-Medium.woff2",
-    "./fonts/Vazirmatn-Bold.woff2",
-    "./fonts/Vazirmatn-Black.woff2"
 ];
 
 self.addEventListener("install", (event) => {
